@@ -37,7 +37,7 @@ export default function ProductRouteClientPage({ params }: { params: { id: strin
         ]);
 
         const categories = categoriesResponse.categories || [];
-        const products = productsResponse.products || [];
+        const products = (productsResponse.products || []).filter((product: any) => product.status === 'Active');
 
         let matchedCategory = categories.find(
           (c) => c.name.toLowerCase() === decodedSlug.toLowerCase()
