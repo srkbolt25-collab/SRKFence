@@ -320,6 +320,8 @@ const ProductsPage = ({ initialCategory }: { initialCategory?: string }) => {
 
           return {
             id: p.id,
+            slug: p.slug || getProductSlug(p),
+            canonicalUrl: p.canonicalUrl || '',
             title,
             subtitle: p.subtitle || '',
             description: Array.isArray(p.description) && p.description.length > 0
@@ -400,7 +402,7 @@ const ProductsPage = ({ initialCategory }: { initialCategory?: string }) => {
     });
   };
 
-  const handleViewDetails = (product: { id: string; title?: string; name?: string }) => {
+  const handleViewDetails = (product: { id: string; slug?: string; canonicalUrl?: string; title?: string; name?: string }) => {
     const productSlug = getProductSlug(product);
     // Navigate to product details page
     router.push(`/products/${encodeURIComponent(productSlug)}`);
