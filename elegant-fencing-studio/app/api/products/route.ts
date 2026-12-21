@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/mongodb';
 import { authenticateRequest } from '@/lib/middleware';
+import { getProductSlug, slugifyProductName } from '@/lib/productSlug';
 import { z } from 'zod';
 
 const productSchema = z.object({
   name: z.string().min(1),
+  slug: z.string().optional(),
   title: z.string().min(1).optional(),
   subtitle: z.string().optional(),
   category: z.string().min(1),
@@ -30,7 +32,7 @@ const productSchema = z.object({
   robotsMeta: z.string().optional(),
   status: z.enum(['Active', 'Inactive']).default('Active'),
   image: z.string().optional(),
-  images: z.array(z.string()).optional(), // Cloudinary URLs
+  images: z.array(z.string()).optional(),
   applications: z.array(z.string()).optional(),
   technicalInfoTabs: z.array(z.object({
     id: z.string(),
@@ -38,7 +40,6 @@ const productSchema = z.object({
     type: z.enum(['specifications', 'panelVariations', 'bimObjects', 'custom']),
     content: z.any(),
   })).optional(),
-  // Keep old fields for backward compatibility
   specifications: z.union([z.string(), z.object({
     nominalHeight: z.string().optional(),
     panelDimensions: z.string().optional(),
@@ -65,6 +66,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       products: products.map((product) => ({
         id: product._id.toString(),
+        slug: getProductSlug({
+          slug: product.slug,
+          canonicalUrl: product.canonicalUrl,
+          title: product.title,
+          name: product.name,
+          id: product._id.toString(),
+        }),
         name: product.name,
         title: product.title,
         subtitle: product.subtitle,
@@ -99,22 +107,15 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('Get products error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
 
 export async function POST(request: NextRequest) {
   try {
     const payload = await authenticateRequest(request);
-
     if (!payload) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 401 }
-      );
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const body = await request.json();
@@ -123,22 +124,41 @@ export async function POST(request: NextRequest) {
     const db = await getDatabase();
     const productsCollection = db.collection('products');
 
+    const slug = getProductSlug({
+      slug: productData.slug,
+      canonicalUrl: productData.canonicalUrl,
+      title: productData.title,
+      name: productData.name,
+    });
+
+    if (!slug) {
+      return NextResponse.json({ error: 'A valid product slug could not be generated' }, { status: 400 });
+    }
+
+    const slugCollision = await productsCollection.findOne({ slug: slugifyProductName(slug) });
+    if (slugCollision) {
+      return NextResponse.json({ error: 'A product with this slug already exists' }, { status: 409 });
+    }
+
     const maxOrderProduct = await productsCollection.find({}).sort({ displayOrder: -1 }).limit(1).toArray();
     const nextOrder =
       typeof maxOrderProduct[0]?.displayOrder === 'number'
         ? maxOrderProduct[0].displayOrder + 1
         : 1;
 
-    const result = await productsCollection.insertOne({
+    const storedProduct = {
       ...productData,
+      slug,
       displayOrder: productData.displayOrder ?? nextOrder,
       createdAt: new Date(),
       updatedAt: new Date(),
-    });
+    };
+
+    const result = await productsCollection.insertOne(storedProduct);
 
     return NextResponse.json({
       id: result.insertedId.toString(),
-      ...productData,
+      ...storedProduct,
     });
   } catch (error) {
     if (error instanceof z.ZodError) {
@@ -149,9 +169,6 @@ export async function POST(request: NextRequest) {
     }
 
     console.error('Create product error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
