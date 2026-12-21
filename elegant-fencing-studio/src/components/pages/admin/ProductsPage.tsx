@@ -47,6 +47,7 @@ const ProductsPage = () => {
   const [loadingCategories, setLoadingCategories] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
+    slug: "",
     title: "",
     subtitle: "",
     displayOrder: "0",
@@ -260,6 +261,7 @@ const ProductsPage = () => {
 
       setFormData({
         name: product.name || "",
+        slug: product.slug || "",
         title: product.title || product.name || "",
         subtitle: product.subtitle || "",
         displayOrder: String(
@@ -326,6 +328,7 @@ const ProductsPage = () => {
       setSelectedProduct(null);
       setFormData({
         name: "",
+        slug: "",
         title: "",
         subtitle: "",
         displayOrder: "0",
@@ -919,6 +922,7 @@ const ProductsPage = () => {
 
       const productData = {
         name: formData.name || formData.title,
+        slug: formData.slug.trim() || undefined,
         title: formData.title,
         subtitle: formData.subtitle,
         displayOrder: Math.max(0, Number.parseInt(formData.displayOrder || "0", 10) || 0),
@@ -1285,6 +1289,20 @@ const ProductsPage = () => {
                   placeholder="Enter product name"
                   required
                 />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="slug">Product URL Slug</Label>
+                <Input
+                  id="slug"
+                  name="slug"
+                  value={formData.slug}
+                  onChange={handleInputChange}
+                  placeholder="auto-generated-from-product-title"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Leave blank for automatic generation. Once a product is live, keep this stable to preserve its public URL.
+                </p>
               </div>
 
               <div className="space-y-2">
