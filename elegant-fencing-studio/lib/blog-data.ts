@@ -157,7 +157,7 @@ function normalizePost(row: BlogRecord, slug: string, fallback?: BlogPost): Blog
  * override legacy copies, with one canonical URL per slug. A draft-only DB
  * override suppresses a legacy copy. No draft contents enter the public dataset.
  */
-export function mergePublishedBlogPosts(rows: BlogRecord[]): BlogPost[] {
+export function mergePublishedBlogPosts(rows: BlogRecord[], automatedRows: BlogRecord[] = []): BlogPost[] {
   const published = new Map<string, BlogPost>();
   const draftSlugs = new Set<string>();
   for (const row of rows) {
@@ -172,6 +172,16 @@ export function mergePublishedBlogPosts(rows: BlogRecord[]): BlogPost[] {
       const post = legacyPost(slug);
       if (post) published.set(slug, post);
     }
+  }
+  // Repository-managed automation may add new articles, but must not replace
+  // historical articles or bypass an existing database draft/disabled slug.
+  const reserved = new Set(rows.filter(row => validSlug(row.slug)).map(row => row.slug));
+  for (const row of automatedRows) {
+    if (!validSlug(row.slug) || row.status !== 'Published' || reserved.has(row.slug)
+      || published.has(row.slug) || draftSlugs.has(row.slug)
+      || Object.prototype.hasOwnProperty.call(legacyBlogPosts, row.slug)) continue;
+    const post = normalizePost(row, row.slug);
+    if (post) published.set(row.slug, post);
   }
   return [...published.values()].sort((a, b) =>
     (b.date ? Date.parse(b.date) : 0) - (a.date ? Date.parse(a.date) : 0));

@@ -82,3 +82,15 @@ const undatedPost = mergePublishedBlogPosts([{ ...fixtures[0], date: 'invalid', 
 assert.equal(undatedPost.date, undefined);
 assert.equal(buildBlogPosting(undatedPost).datePublished, undefined);
 console.log('PASS: 16 historical + 32 synthetic published posts; deduplication, draft exclusion, metadata, schemas, timestamps, images, and sanitized content.');
+
+// Repository-managed automation uses the same rendering pipeline; database
+// records (including drafts) and historical slugs always take precedence.
+const automated = { ...fixtures[0], slug: 'automated-guide-test', image: '/blog/automated/automated-guide-test.webp' };
+const repoMerged = mergePublishedBlogPosts(fixtures, [automated, automated, { ...automated, slug: old[0].slug }, { ...automated, slug: 'not-published', status: 'Draft' }]);
+assert.equal(repoMerged.length, 49);
+assert.equal(repoMerged.find(p => p.slug === automated.slug)?.content, automated.content);
+assert.equal(buildArticleMetadata(repoMerged.find(p => p.slug === automated.slug)!).alternates?.canonical, blogUrl(automated.slug));
+assert.equal(mergePublishedBlogPosts([{ ...automated, status: 'Draft' }], [automated]).some(p => p.slug === automated.slug), false);
+assert.equal(mergePublishedBlogPosts([{ ...automated, title: 'Database override' }], [automated]).find(p => p.slug === automated.slug)?.title, 'Database override');
+assert.equal(mergePublishedBlogPosts([], [{ ...automated, slug: old[0].slug }]).find(p => p.slug === old[0].slug)?.title, old[0].title);
+console.log('PASS: repository-published blog entries, canonical metadata, deduplication and database/draft precedence.');
