@@ -1,8 +1,4 @@
-import type { Metadata } from 'next';
-import { buildSeoMetadata, staticSeoProfiles } from '@/lib/seo';
-
-export const metadata: Metadata = buildSeoMetadata(staticSeoProfiles.blog);
-
+// The blog index and detail pages now own their own distinct metadata.
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
