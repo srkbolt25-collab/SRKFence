@@ -2,5 +2,8 @@
 // All records still pass through the normal blog sanitisation and SEO pipeline.
 import fencingBoqUae from './fencing-boq-quantity-takeoff-uae.json';
 
-const automatedBlogPosts: Record<string, unknown>[] = [fencingBoqUae];
+import stormwaterKsa from './stormwater-basin-fencing-saudi-arabia.json';
+import equipmentUae from './mechanical-equipment-compound-fencing-uae.json';
+
+const automatedBlogPosts: Record<string, unknown>[] = [fencingBoqUae, stormwaterKsa, equipmentUae];
 export default automatedBlogPosts;
