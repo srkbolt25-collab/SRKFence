@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                            [&_table]:w-full [&_table]:my-6 [&_table]:border-collapse
                            [&_table_th]:p-3 [&_table_th]:border [&_table_th]:border-border [&_table_th]:bg-muted [&_table_th]:text-foreground [&_table_th]:font-semibold [&_table_th]:text-left
                            [&_table_td]:p-3 [&_table_td]:border [&_table_td]:border-border [&_table_td]:text-muted-foreground
-                           [&_a]:text-primary [&_a]:no-underline hover:[&_a]:underline"
+                           [&_a]:text-primary [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
             </article>
