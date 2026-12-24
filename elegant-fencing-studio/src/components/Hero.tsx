@@ -3,13 +3,11 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, Globe, Shield, Users } from "lucide-react";
+import { ArrowRight, Award, ChevronLeft, ChevronRight, Globe, Pause, Play, Shield, Users } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
 
@@ -47,86 +45,162 @@ const stats = [
 const Hero = () => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
     if (!api) return;
-
     const onSelect = () => setCurrent(api.selectedScrollSnap());
     onSelect();
     api.on("select", onSelect);
-
-    const interval = setInterval(() => api.scrollNext(), 5000);
-
+    api.on("reInit", onSelect);
     return () => {
       api.off("select", onSelect);
-      clearInterval(interval);
+      api.off("reInit", onSelect);
     };
   }, [api]);
 
-  return (
-    <section className="overflow-hidden bg-gradient-to-br from-[#fff7f7] via-white to-[#f8f8f8]">
-      <div className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="order-2 lg:order-1">
-            <div className="mb-4 inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-              {heroSlides[current]?.badge || "GCC Fencing Solutions"}
-            </div>
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-[56px]">
-              {heroSlides[current]?.title || heroSlides[0].title}
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              {heroSlides[current]?.description || heroSlides[0].description}
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-xl bg-primary px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow-glow transition hover:bg-primary/90"
-              >
-                Request a Quote <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-              <Link
-                href="/products"
-                className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-foreground transition hover:border-primary/40 hover:text-primary"
-              >
-                View Products
-              </Link>
-            </div>
-          </div>
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const respectMotion = () => {
+      if (preference.matches) setPaused(true);
+    };
+    respectMotion();
+    preference.addEventListener("change", respectMotion);
+    return () => preference.removeEventListener("change", respectMotion);
+  }, []);
 
-          <div className="order-1 lg:order-2">
-            <Carousel setApi={setApi} opts={{ loop: true }} className="relative w-full overflow-hidden rounded-3xl border border-border bg-white p-2 shadow-float">
-              <CarouselContent className="ml-0">
-                {heroSlides.map((slide, index) => (
-                  <CarouselItem key={slide.image} className="pl-0">
-                    <div className="flex aspect-[1856/576] w-full items-center justify-center overflow-hidden rounded-2xl bg-white">
-                      <Image
-                        src={slide.image}
-                        alt={slide.badge}
-                        width={1856}
-                        height={576}
-                        className="h-auto w-full object-contain"
-                        sizes="(max-width: 1024px) 100vw, 760px"
-                        priority={index === 0}
-                        quality={92}
-                      />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="left-4 h-10 w-10 border-white/40 bg-black/35 text-white hover:bg-black/55" />
-              <CarouselNext className="right-4 h-10 w-10 border-white/40 bg-black/35 text-white hover:bg-black/55" />
-              <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-2">
-                {heroSlides.map((_, index) => (
-                  <span
-                    key={index}
-                    className={`h-2.5 rounded-full transition-all ${current === index ? "w-8 bg-primary" : "w-2.5 bg-primary/35"}`}
+  useEffect(() => {
+    if (!api || paused || hovered) return;
+    const interval = window.setInterval(() => {
+      if (!document.hidden) api.scrollNext();
+    }, 7500);
+    return () => window.clearInterval(interval);
+  }, [api, paused, hovered]);
+
+  const chooseSlide = (index: number) => {
+    setPaused(true);
+    api?.scrollTo(index);
+  };
+
+  return (
+    <section className="w-full overflow-hidden bg-white" aria-label="SRK Fence solutions">
+      <Carousel
+        setApi={setApi}
+        opts={{ loop: true, breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }}
+        aria-label="Featured fencing solutions"
+        className="w-full"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocusCapture={(event) => {
+          if (!(event.target as HTMLElement).closest("[data-slideshow-toggle]")) setPaused(true);
+        }}
+      >
+        <CarouselContent className="ml-0 items-stretch" aria-live="off" onPointerDown={() => setPaused(true)}>
+          {heroSlides.map((slide, index) => {
+            const Heading = index === 0 ? "h1" : "h2";
+            return (
+              <CarouselItem
+                key={slide.image}
+                className="flex min-w-0 flex-col pl-0"
+                aria-label={`${index + 1} of ${heroSlides.length}: ${slide.badge}`}
+                aria-hidden={current !== index}
+              >
+                {/* Keep the complete original banner, including its embedded logo and copy. */}
+                <div className="relative aspect-[1856/576] w-full overflow-hidden bg-neutral-100">
+                  <Image
+                    src={slide.image}
+                    alt={slide.badge + " by SRK Fence"}
+                    width={1856}
+                    height={576}
+                    className="block h-full w-full select-none object-contain"
+                    sizes="100vw"
+                    priority={index === 0}
+                    quality={90}
+                    draggable={false}
                   />
-                ))}
-              </div>
-            </Carousel>
-          </div>
+                </div>
+                <div className="flex flex-1 items-center border-t-4 border-primary bg-gradient-to-r from-[#fff7f7] via-white to-white">
+                  <div className="mx-auto grid w-full max-w-7xl items-center gap-4 px-4 py-5 sm:px-6 sm:py-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10 lg:px-8">
+                    <div className="min-w-0">
+                      <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-primary sm:text-xs">
+                        {slide.badge}
+                      </p>
+                      <Heading className="break-words text-2xl font-extrabold leading-[1.13] tracking-tight text-foreground sm:text-3xl lg:text-[clamp(2rem,3.1vw,3rem)]">
+                        {slide.title}
+                      </Heading>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {slide.description}
+                      </p>
+                      <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-3">
+                        <Link
+                          href="/contact"
+                          tabIndex={current === index ? 0 : -1}
+                          className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-center text-xs font-bold uppercase tracking-wide text-white transition hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 sm:text-sm"
+                        >
+                          Request a Quote <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        </Link>
+                        <Link
+                          href="/products"
+                          tabIndex={current === index ? 0 : -1}
+                          className="inline-flex min-h-11 min-w-0 items-center justify-center rounded-lg border border-border bg-white px-3 py-2.5 text-center text-xs font-bold uppercase tracking-wide text-foreground transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-5 sm:text-sm"
+                        >
+                          View Products
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CarouselItem>
+            );
+          })}
+        </CarouselContent>
+        <div className="flex items-center justify-center gap-1 border-b border-border bg-white px-4 py-1.5 sm:gap-2">
+          <button
+            type="button"
+            aria-label="Previous slide"
+            disabled={!api}
+            onClick={() => { setPaused(true); api?.scrollPrev(); }}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          {heroSlides.map((slide, index) => (
+            <button
+              key={slide.image}
+              type="button"
+              aria-label={`Show slide ${index + 1}: ${slide.badge}`}
+              aria-current={current === index ? "true" : undefined}
+              disabled={!api}
+              onClick={() => chooseSlide(index)}
+              className="flex h-11 min-w-11 items-center justify-center rounded-full px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50"
+            >
+              <span aria-hidden="true" className={`h-2.5 rounded-full transition-all motion-reduce:transition-none ${current === index ? "w-7 bg-primary" : "w-2.5 bg-neutral-300"}`} />
+            </button>
+          ))}
+          <button
+            type="button"
+            aria-label="Next slide"
+            disabled={!api}
+            onClick={() => { setPaused(true); api?.scrollNext(); }}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50"
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-slideshow-toggle
+            aria-label={paused ? "Play automatic slideshow" : "Pause automatic slideshow"}
+            onClick={() => setPaused(value => !value)}
+            disabled={!api}
+            className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50"
+          >
+            {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+          </button>
         </div>
-      </div>
+      </Carousel>
 
       <section className="border-y border-border/60 bg-white/80 py-5 backdrop-blur-sm">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
