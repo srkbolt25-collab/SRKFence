@@ -71,13 +71,13 @@ export default async function BlogPage() {
         </section>
 
         <section className="bg-background py-12 sm:py-16">
-          <div className="container mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-8">
-            <main>
-                <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+          <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-8">
+            <main className="min-w-0">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 md:gap-x-10 md:gap-y-12">
                   {blogPosts.map((post) => {
                     const imageSrc = post.image;
                     return (
-                      <article key={post.slug} className="group border-b border-border/70 pb-10">
+                      <article key={post.slug} className="group min-w-0 border-b border-border/70 pb-5 md:pb-10">
                         <Link href={blogPath(post.slug)} className="block">
                           <div className="relative aspect-[1200/628] w-full overflow-hidden rounded-sm bg-white shadow-sm ring-1 ring-border/70">
                             <Image
@@ -86,34 +86,34 @@ export default async function BlogPage() {
                               alt={post.title}
                               fill
                               className="object-contain object-center bg-white transition-transform duration-500 group-hover:scale-[1.01]"
-                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 430px"
+                              sizes="(max-width: 1200px) 50vw, 430px"
                             />
                           </div>
                         </Link>
-                        <div className="mt-5">
-                          <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                        <div className="mt-3 md:mt-5">
+                          <div className="mb-2 break-words text-[10px] font-bold uppercase tracking-wide text-primary md:mb-3 md:text-[11px] md:tracking-[0.16em]">
                             {post.category}
                           </div>
                           <Link href={blogPath(post.slug)}>
-                            <h2 className="text-2xl font-extrabold leading-tight text-foreground transition-colors group-hover:text-primary">
+                            <h2 className="break-words text-[15px] font-extrabold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-lg md:text-2xl md:leading-tight">
                               {post.title}
                             </h2>
                           </Link>
-                          <p className="mt-4 text-[15px] leading-7 text-muted-foreground line-clamp-3">
+                          <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground md:mt-4 md:line-clamp-3 md:text-[15px] md:leading-7">
                             {post.description}
                           </p>
-                          <div className="mt-4 flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
-                            {post.date && <span className="inline-flex items-center gap-2">
-                              <Calendar className="h-4 w-4" />
+                          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] text-muted-foreground md:mt-4 md:gap-5 md:text-xs">
+                            {post.date && <span className="inline-flex items-center gap-1 md:gap-2">
+                              <Calendar className="h-3 w-3 shrink-0 md:h-4 md:w-4" />
                               {formatBlogDate(post.date)}
                             </span>}
-                            <span className="inline-flex items-center gap-2">
-                              <Clock className="h-4 w-4" />
+                            <span className="inline-flex items-center gap-1 md:gap-2">
+                              <Clock className="h-3 w-3 shrink-0 md:h-4 md:w-4" />
                               {post.readTime}
                             </span>
                           </div>
-                          <Link href={blogPath(post.slug)} className="mt-4 inline-flex items-center text-sm font-bold text-primary hover:underline">
-                            Read More <ArrowRight className="ml-2 h-4 w-4" />
+                          <Link href={blogPath(post.slug)} className="mt-2 inline-flex min-h-9 items-center text-xs font-bold text-primary hover:underline md:mt-4 md:min-h-0 md:text-sm">
+                            Read More <ArrowRight className="ml-1 h-3 w-3 shrink-0 md:ml-2 md:h-4 md:w-4" />
                           </Link>
                         </div>
                       </article>
