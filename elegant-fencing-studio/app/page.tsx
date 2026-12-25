@@ -22,6 +22,10 @@ import {
   staticSeoProfiles,
 } from '@/lib/seo';
 
+// Keep homepage articles current after both admin publishing and repository deployments.
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export const metadata: Metadata = buildSeoMetadata(staticSeoProfiles.home);
 
 export default function Home() {
