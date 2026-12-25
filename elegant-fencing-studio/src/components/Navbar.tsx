@@ -150,11 +150,11 @@ const Navbar = () => {
               <Image
                 src="/WhatsApp_Image_2026-05-05_at_12.08.13_PM-removebg-preview.png"
                 alt="SRK FENCE"
-                width={180}
-                height={64}
-                className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-                quality={65}
+                width={500}
+                height={113}
+                unoptimized
+                priority
+                className="h-12 sm:h-16 w-auto max-w-[60vw] sm:max-w-none object-contain"
               />
             </Link>
           </div>

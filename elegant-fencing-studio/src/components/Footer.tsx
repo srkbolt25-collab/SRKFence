@@ -62,9 +62,10 @@ const Footer = () => {
             <Image
               src="/WhatsApp_Image_2026-05-05_at_12.08.13_PM-removebg-preview.png"
               alt="SRK FENCE"
-              width={180}
-              height={64}
-              className="h-16 w-auto object-contain transition-transform duration-300 hover:scale-105"
+              width={500}
+              height={113}
+              unoptimized
+              className="w-[276px] max-w-full h-auto object-contain"
             />
             <p className="text-sm leading-relaxed text-white/80 font-medium">
               Dubai/UAE based fencing supplier, contractor, and installation partner for chain link, welded mesh,
