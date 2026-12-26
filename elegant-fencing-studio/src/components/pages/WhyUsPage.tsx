@@ -515,7 +515,7 @@ const WhyUsPage = () => {
                 <div className="mt-8 p-6 rounded-xl bg-primary/5 border border-primary/20 text-center">
                   <h4 className="text-lg font-semibold text-foreground mb-3">Interested in Joining Our Team?</h4>
                   <p className="text-muted-foreground mb-4">
-                    Send your resume to <a href="mailto:careers@srkfence.com" className="text-primary hover:underline font-semibold">careers@srkfence.com</a> or contact our HR department for more information.
+                    Send your resume to <a href="mailto:careers@srkfencing.com" className="text-primary hover:underline font-semibold">careers@srkfencing.com</a> or contact our HR department for more information.
                   </p>
                   <Button asChild className="bg-gradient-accent hover:shadow-glow text-secondary-foreground">
                     <Link href="/contact">
