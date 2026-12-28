@@ -9,5 +9,7 @@ import basePlatesKsa from './fence-base-plates-existing-concrete-saudi-arabia.js
 
 import pvcHoardingUae from './pvc-hoarding-relocation-phased-construction-uae.json';
 
-const automatedBlogPosts: Record<string, unknown>[] = [fencingBoqUae, stormwaterKsa, equipmentUae, basePlatesKsa, pvcHoardingUae];
+import gateHardwareKsa from './gate-hinges-locks-warehouse-gates-saudi-arabia.json';
+
+const automatedBlogPosts: Record<string, unknown>[] = [fencingBoqUae, stormwaterKsa, equipmentUae, basePlatesKsa, pvcHoardingUae, gateHardwareKsa];
 export default automatedBlogPosts;
