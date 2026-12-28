@@ -7,5 +7,7 @@ import equipmentUae from './mechanical-equipment-compound-fencing-uae.json';
 
 import basePlatesKsa from './fence-base-plates-existing-concrete-saudi-arabia.json';
 
-const automatedBlogPosts: Record<string, unknown>[] = [fencingBoqUae, stormwaterKsa, equipmentUae, basePlatesKsa];
+import pvcHoardingUae from './pvc-hoarding-relocation-phased-construction-uae.json';
+
+const automatedBlogPosts: Record<string, unknown>[] = [fencingBoqUae, stormwaterKsa, equipmentUae, basePlatesKsa, pvcHoardingUae];
 export default automatedBlogPosts;
