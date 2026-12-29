@@ -102,7 +102,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     id: dbProduct._id.toString(),
   });
   const profile = catalogueProfile(slug);
-  const title = profile ? `${profile.label} | SRK Fence UAE & GCC` : dbProduct.metaTitle || dbProduct.title || dbProduct.name || 'SRK Fence Product';
+  const title = profile ? profile.slug.startsWith('galvanized-steel-pvc-coated-3d') ? 'GI & PVC Coated 3D Welded Mesh Fence UAE' : profile.slug.startsWith('ppgi-steel-fence') ? 'PPGI Steel Perimeter Fence Panels UAE' : `${profile.label} UAE & GCC` : dbProduct.metaTitle || dbProduct.title || dbProduct.name || 'SRK Fence Product';
   const description =
     profile?.description || dbProduct.metaDescription ||
     dbProduct.subtitle ||
@@ -140,8 +140,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     },
     twitter: {
       card: dbProduct.twitterCard || 'summary_large_image',
-      title: dbProduct.twitterTitle || dbProduct.ogTitle || title,
-      description: dbProduct.twitterDescription || dbProduct.ogDescription || description,
+      title: profile ? title : dbProduct.twitterTitle || dbProduct.ogTitle || title,
+      description: profile ? description : dbProduct.twitterDescription || dbProduct.ogDescription || description,
       images: dbProduct.twitterImage || image ? [dbProduct.twitterImage || image] : undefined,
     },
   };
