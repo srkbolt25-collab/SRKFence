@@ -81,6 +81,7 @@ function CountryLinks({ country, currentSlug }: { country: CountryPage; currentS
         <Link className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={`/countries/${country.slug}`}>
           Fencing Supplier in {country.country}
         </Link>
+        {currentSlug === 'chain-link-fence' && <Link className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href="/products/gi-chain-link-fence">GI Chain Link Fence – galvanized mesh specifications</Link>}
         {catalogueProfiles.filter(item => item.market === currentSlug).map(item => (
           <Link key={item.slug} className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={`/products/${item.slug}`}>{item.label} – product specifications</Link>
         ))}

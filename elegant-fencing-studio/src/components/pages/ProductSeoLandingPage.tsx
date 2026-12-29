@@ -22,7 +22,7 @@ type ProductSeoLandingPageProps = {
 
 export default function ProductSeoLandingPage({ product }: ProductSeoLandingPageProps) {
   const targetedKeywords = getProductKeywordSet(product);
-  const regionalPage = gccProductPages.find(item => item.slug === product.slug) ?? gccProductPages.find(item => item.productHref === `/products/${product.slug}`);
+  const regionalPage = gccProductPages.find(item => item.slug === product.slug) ?? gccProductPages.find(item => item.productHref === `/products/${product.slug}`) ?? (product.slug === 'gi-chain-link-fence' ? gccProductPages.find(item => item.slug === 'chain-link-fence') : undefined);
 
   return (
     <>
@@ -253,7 +253,7 @@ export default function ProductSeoLandingPage({ product }: ProductSeoLandingPage
                 <Card className="rounded-lg border-border">
                   <CardHeader><CardTitle className="text-xl">{product.name} – Country Enquiries</CardTitle></CardHeader>
                   <CardContent className="grid gap-2 sm:grid-cols-2">
-                    {countryPages.map(country => <Link key={country.slug} href={getCountryProductUrl(country.slug, regionalPage.slug)} className="rounded-md border border-border px-3 py-3 text-sm font-semibold hover:border-primary hover:text-primary">{product.name} in {country.country}</Link>)}
+                    {countryPages.map(country => <Link key={country.slug} href={getCountryProductUrl(country.slug, regionalPage.slug)} className="rounded-md border border-border px-3 py-3 text-sm font-semibold hover:border-primary hover:text-primary">{product.slug === 'gi-chain-link-fence' ? 'Chain Link Fencing' : product.name} in {country.country}</Link>)}
                   </CardContent>
                 </Card>
               )}
