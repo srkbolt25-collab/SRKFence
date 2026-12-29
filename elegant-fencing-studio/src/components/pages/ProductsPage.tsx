@@ -19,6 +19,7 @@ import { apiClient } from "@/lib/api";
 import { useRFQ } from "@/contexts/RFQContext";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getProductSlug } from "@/lib/productSlug";
+import { catalogueAliases, catalogueProfiles } from '@/lib/catalogueSeo';
 import { productSeoPages } from "@/lib/seo";
 
 // Fallback products for when database is empty
@@ -405,7 +406,7 @@ const ProductsPage = ({ initialCategory }: { initialCategory?: string }) => {
   const handleViewDetails = (product: { id: string; slug?: string; canonicalUrl?: string; title?: string; name?: string }) => {
     const productSlug = getProductSlug(product);
     // Navigate to product details page
-    router.push(`/products/${encodeURIComponent(productSlug)}`);
+    router.push(`/products/${encodeURIComponent(catalogueAliases[productSlug] || productSlug)}`);
   };
 
   return (
@@ -448,6 +449,13 @@ const ProductsPage = ({ initialCategory }: { initialCategory?: string }) => {
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {catalogueProfiles.map(product => (
+                <Link key={product.slug} href={`/products/${product.slug}`} className="group rounded-lg border border-border bg-card p-5 transition hover:border-primary">
+                  <h3 className="text-xl font-bold group-hover:text-primary">{product.label}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+                  <div className="mt-4 flex items-center text-sm font-bold text-primary">View Product Page <ArrowRight className="ml-2 h-4 w-4" /></div>
+                </Link>
+              ))}
               {productSeoPages.map((product) => (
                 <Link
                   key={product.slug}
@@ -717,3 +725,4 @@ const ProductsPage = ({ initialCategory }: { initialCategory?: string }) => {
 
 export default ProductsPage;
 export { fallbackProducts };
+

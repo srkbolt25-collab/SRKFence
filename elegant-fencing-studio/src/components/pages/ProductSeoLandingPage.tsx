@@ -5,6 +5,7 @@ import SiteLayout from '@/components/SiteLayout';
 import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { catalogueProfiles } from '@/lib/catalogueSeo';
 import type { ProductSeoPage } from '@/lib/seo';
 import { countryPages } from '@/lib/seo';
 import { gccProductPages, getCountryProductUrl } from '@/lib/gccPages';
@@ -282,7 +283,7 @@ export default function ProductSeoLandingPage({ product }: ProductSeoLandingPage
                   <CardTitle className="text-xl">Related Pages</CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-2">
-                  {product.internalLinks.map((link) => (
+                  {[...product.internalLinks, ...catalogueProfiles.filter(item => item.parent === product.slug).map(item => ({ label: item.label, href: `/products/${item.slug}` }))].map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}

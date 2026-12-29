@@ -9,7 +9,7 @@ import Image from 'next/image';
 import heroFence from '@/assets/hero-fence.jpg';
 import metalFence from '@/assets/metal-fence.jpg';
 import { apiClient } from '@/lib/api';
-import { applicationSeoContent } from '@/lib/seo';
+import { applicationSeoContent, countryPages } from '@/lib/seo';
 
 const applicationsData: Record<string, {
   title: string;
@@ -334,10 +334,10 @@ const applicationsData: Record<string, {
     longDescription: 'National border security requires large-scale fencing systems engineered for extreme conditions and maximum security. SRK FENCE provides comprehensive border fencing solutions designed for national boundaries, incorporating advanced security features, surveillance integration, and durable construction to withstand harsh environmental conditions over vast distances.',
     image: '/Applicationsnew/border-fencing-solutions-uae-ksa-qatar.png',
     features: [
-      'National Security Standards',
+      'Project-specific Security Requirements',
       'Extreme Durability',
       'Large-Scale Project Capability',
-      'Government Approved Systems',
+      'Project-specific System Selection',
       'Surveillance Integration',
       'Weather & Climate Resistant',
     ],
@@ -349,7 +349,7 @@ const applicationsData: Record<string, {
       'Support national security objectives',
     ],
     specifications: [
-      'Height: 3.0m to 6.0m',
+      'Fence height to be confirmed against project requirements',
       'Anti-climb and anti-cut protection',
       'Integrated surveillance systems',
       'Vehicle barrier integration',
@@ -363,7 +363,7 @@ const applicationsData: Record<string, {
       'Large-scale security projects',
     ],
     metaTitle: 'Country Border Fencing | SRK FENCE - National Security Solutions',
-    metaDescription: 'Large-scale border security fencing for national boundaries. Government-approved systems designed for extreme conditions and maximum security.',
+    metaDescription: 'Large-scale border security fencing for national boundaries. Project-specific fencing configurations for demanding environmental and security requirements.',
     keywords: 'border fencing, national security fencing, country border security, international boundary fencing',
   },
 };
@@ -381,23 +381,22 @@ const APPLICATION_HERO_IMAGE_OVERRIDES: Partial<Record<string, string>> = {
   'schools-public-parks': '/resized-image.jpeg',
 };
 
-export default function ApplicationPage({ params }: { params: Promise<{ slug: string }> }) {
-  const [application, setApplication] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [slug, setSlug] = useState<string>('');
+export default function ApplicationPage({ params }: { params: { slug: string } }) {
+  const slug = params.slug;
+  const staticApplication = applicationsData[slug];
+  const [application, setApplication] = useState<any>(() => staticApplication ? {
+      ...staticApplication,
+      image: APPLICATION_HERO_IMAGE_OVERRIDES[slug] ?? staticApplication.image,
+  } : null);
+  const [loading, setLoading] = useState(!staticApplication);
 
   useEffect(() => {
-    const loadParams = async () => {
-      const resolvedParams = await params;
-      setSlug(resolvedParams.slug);
-      loadApplication(resolvedParams.slug);
-    };
-    loadParams();
-  }, [params]);
+    loadApplication(slug);
+  }, [slug]);
 
   const loadApplication = async (appSlug: string) => {
     try {
-      setLoading(true);
+      if (!applicationsData[appSlug]) setLoading(true);
       const response = await apiClient.getApplications();
       const found = (response.applications || []).find((app: any) => app.slug === appSlug && app.status === 'Published');
       
@@ -494,6 +493,7 @@ export default function ApplicationPage({ params }: { params: Promise<{ slug: st
       <section className="bg-background py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           <div className="max-w-4xl mx-auto space-y-12">
+            <h1 className="text-4xl font-bold text-foreground">{application.title}</h1>
             {/* Overview */}
             <div>
               <h2 className="text-3xl font-bold text-foreground mb-4">Overview</h2>
@@ -534,6 +534,12 @@ export default function ApplicationPage({ params }: { params: Promise<{ slug: st
               </Card>
             )}
 
+            {slug === 'country-border-fencing' && <Card>
+              <CardHeader><CardTitle>Regional boundary fencing enquiries</CardTitle></CardHeader>
+              <CardContent className="grid gap-3 sm:grid-cols-2">
+                {countryPages.map(country => <Link key={country.slug} className="rounded-md border p-3 hover:text-primary" href={`/countries/${country.slug}/boundary-security-fencing`}>{country.country} boundary fencing</Link>)}
+              </CardContent>
+            </Card>}
             {/* Features */}
             {application.features && application.features.length > 0 && (
               <Card>
@@ -694,3 +700,4 @@ export default function ApplicationPage({ params }: { params: Promise<{ slug: st
     </SiteLayout>
   );
 }
+

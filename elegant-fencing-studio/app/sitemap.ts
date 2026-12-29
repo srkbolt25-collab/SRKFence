@@ -1,3 +1,4 @@
+import { catalogueProfiles } from '@/lib/catalogueSeo';
 import type { MetadataRoute } from 'next';
 import { countryPages, productSeoPages, siteUrl } from '@/lib/seo';
 import { getAllGccLandingPaths } from '@/lib/gccPages';
@@ -37,14 +38,14 @@ const applicationRoutes = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Lastmod should reflect real changes, never the time the sitemap is requested.
   const marketContentUpdated = '2026-12-29';
-  const productRoutes = productSeoPages.map((product) => `/products/${product.slug}`);
+  const productRoutes = [...productSeoPages, ...catalogueProfiles].map((product) => `/products/${product.slug}`);
   const baseCountryRoutes = countryPages.map((country) => `/countries/${country.slug}`);
   const gccLandingRoutes = getAllGccLandingPaths();
   const routes = Array.from(new Set([...staticRoutes, ...productRoutes, ...applicationRoutes, ...baseCountryRoutes, ...gccLandingRoutes]));
 
   const siteRoutes = routes.map((route) => ({
     url: `${siteUrl}${route}`,
-    ...(route.startsWith('/countries/') || route.startsWith('/products/') ? { lastModified: marketContentUpdated } : {}),
+    ...(route.startsWith('/countries/') || route.startsWith('/products/') || route.startsWith('/applications/') ? { lastModified: marketContentUpdated } : {}),
     changeFrequency: route === '' ? ('weekly' as const) : ('monthly' as const),
     priority: route === '' ? 1 : route.startsWith('/countries') ? 0.9 : route.startsWith('/products') ? 0.85 : 0.7,
   }));
@@ -56,3 +57,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))];
 }
+

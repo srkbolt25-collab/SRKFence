@@ -30,12 +30,15 @@ import vinylFence from '@/assets/vinyl-fence.jpg';
 import woodFence from '@/assets/wood-fence.jpg';
 import { useToast } from '@/hooks/use-toast';
 import { useRFQ } from '@/contexts/RFQContext';
-import { entityDescription } from '@/lib/seo';
+import { countryPages } from '@/lib/seo';
+import { catalogueProfile } from '@/lib/catalogueSeo';
 
 // Product data - in production, this would come from API
 // keeping this for fallback/static generation compatibility if needed
 interface ProductDetailsPageProps {
     productId: string;
+    initialProduct?: any;
+    catalogueSlug?: string;
 }
 
 type DescriptionSection = { title: string; content: string; layout?: 'long' | 'small' };
@@ -78,11 +81,63 @@ function normalizeImages(raw: unknown, fallback: typeof heroFence): (string | ty
     return filtered.length > 0 ? (filtered as (string | typeof heroFence)[]) : [fallback];
 }
 
-export default function ProductDetailsPage({ productId }: ProductDetailsPageProps) {
+
+function transformProduct(data: any) {
+    return {
+                        id: data.id,
+                        title: data.title || data.name,
+                        subtitle: data.subtitle || '',
+                        description: normalizeProductDescription(data.description),
+                        images: normalizeImages(data.images, heroFence),
+                        // Extract features from specifications or use empty array
+                        features: Array.isArray(data.features) ? data.features : [],
+                        // Use technicalInfoTabs if available, otherwise convert old format
+                        technicalInfoTabs: data.technicalInfoTabs,
+                        specifications: (() => {
+                            try {
+                                if (typeof data.specifications === 'string' && data.specifications.trim() !== '') {
+                                    return JSON.parse(data.specifications);
+                                } else if (Array.isArray(data.specifications)) {
+                                    return data.specifications;
+                                } else if (data.specifications && typeof data.specifications === 'object') {
+                                    // Convert old format to new format
+                                    const oldSpecs = data.specifications;
+                                    return [{
+                                        heading: "Technical Specifications",
+                                        fields: [
+                                            { label: "Nominal Fence Height (mm)", value: oldSpecs.nominalHeight || "" },
+                                            { label: "Panels Width x Height (mm)", value: oldSpecs.panelDimensions || "" },
+                                            { label: "Number of Reinforcements per Panel", value: oldSpecs.reinforcements || "" },
+                                            { label: "Post Length (mm)", value: oldSpecs.postLength || "" },
+                                            { label: "Number of Fixators / Post", value: oldSpecs.fixators || "" },
+                                            { label: "Bolts, Washers & Shear-off Nuts / Post", value: oldSpecs.bolts || "" },
+                                            { label: "Wire Diameter Information", value: oldSpecs.wireDiameter || oldSpecs.wireDiameterInfo || "" },
+                                        ].filter((f: any) => f.value)
+                                    }];
+                                }
+                                return [];
+                            } catch {
+                                return [];
+                            }
+                        })(),
+                        panelVariations: data.panelVariations || '',
+                        bimObjects: data.bimObjects || '',
+                        applications: Array.isArray(data.applications) ? data.applications : [],
+                        category: data.category,
+                        price: data.price,
+                        // SEO metadata
+                        metaTitle: data.metaTitle || '',
+                        metaDescription: data.metaDescription || '',
+                        focusKeywords: data.focusKeywords || '',
+                        metaKeywords: data.metaKeywords || '',
+    };
+}
+
+export default function ProductDetailsPage({ productId, initialProduct, catalogueSlug }: ProductDetailsPageProps) {
     const { toast } = useToast();
     const { addToRFQ, isInRFQ } = useRFQ();
-    const [product, setProduct] = useState<any>(null);
-    const [loading, setLoading] = useState(true);
+    const [product, setProduct] = useState<any>(() => initialProduct ? transformProduct(initialProduct) : null);
+    const [loading, setLoading] = useState(!initialProduct);
     const [carouselApi, setCarouselApi] = useState<CarouselApi>();
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -183,6 +238,7 @@ export default function ProductDetailsPage({ productId }: ProductDetailsPageProp
     };
 
     useEffect(() => {
+        if (initialProduct) return;
         if (!productId) {
             setLoading(false);
             return;
@@ -198,54 +254,7 @@ export default function ProductDetailsPage({ productId }: ProductDetailsPageProp
                     const data = await response.json();
 
                     // Transform API product to match expected format
-                    const transformedProduct = {
-                        id: data.id,
-                        title: data.title || data.name,
-                        subtitle: data.subtitle || '',
-                        description: normalizeProductDescription(data.description),
-                        images: normalizeImages(data.images, heroFence),
-                        // Extract features from specifications or use empty array
-                        features: Array.isArray(data.features) ? data.features : [],
-                        // Use technicalInfoTabs if available, otherwise convert old format
-                        technicalInfoTabs: data.technicalInfoTabs,
-                        specifications: (() => {
-                            try {
-                                if (typeof data.specifications === 'string' && data.specifications.trim() !== '') {
-                                    return JSON.parse(data.specifications);
-                                } else if (Array.isArray(data.specifications)) {
-                                    return data.specifications;
-                                } else if (data.specifications && typeof data.specifications === 'object') {
-                                    // Convert old format to new format
-                                    const oldSpecs = data.specifications;
-                                    return [{
-                                        heading: "Technical Specifications",
-                                        fields: [
-                                            { label: "Nominal Fence Height (mm)", value: oldSpecs.nominalHeight || "" },
-                                            { label: "Panels Width x Height (mm)", value: oldSpecs.panelDimensions || "" },
-                                            { label: "Number of Reinforcements per Panel", value: oldSpecs.reinforcements || "" },
-                                            { label: "Post Length (mm)", value: oldSpecs.postLength || "" },
-                                            { label: "Number of Fixators / Post", value: oldSpecs.fixators || "" },
-                                            { label: "Bolts, Washers & Shear-off Nuts / Post", value: oldSpecs.bolts || "" },
-                                            { label: "Wire Diameter Information", value: oldSpecs.wireDiameter || oldSpecs.wireDiameterInfo || "" },
-                                        ].filter((f: any) => f.value)
-                                    }];
-                                }
-                                return [];
-                            } catch {
-                                return [];
-                            }
-                        })(),
-                        panelVariations: data.panelVariations || '',
-                        bimObjects: data.bimObjects || '',
-                        applications: Array.isArray(data.applications) ? data.applications : [],
-                        category: data.category,
-                        price: data.price,
-                        // SEO metadata
-                        metaTitle: data.metaTitle || '',
-                        metaDescription: data.metaDescription || '',
-                        focusKeywords: data.focusKeywords || '',
-                        metaKeywords: data.metaKeywords || '',
-                    };
+                    const transformedProduct = transformProduct(data);
 
                     setProduct(transformedProduct);
                 } else {
@@ -260,7 +269,7 @@ export default function ProductDetailsPage({ productId }: ProductDetailsPageProp
         };
 
         fetchProduct();
-    }, [productId]);
+    }, [productId, initialProduct]);
 
     useEffect(() => {
         if (!carouselApi) {
@@ -285,99 +294,6 @@ export default function ProductDetailsPage({ productId }: ProductDetailsPageProp
         setCurrentImageIndex(0);
         carouselApi?.scrollTo(0);
     }, [product?.id, carouselApi]);
-
-    // Update document head with SEO metadata when product is loaded
-    useEffect(() => {
-        if (product) {
-            // Update document title
-            const title = product.metaTitle || product.title || 'SRK FENCE - High Security Fencing Solutions';
-            document.title = title;
-
-            // Update or create meta description
-            let metaDescription = document.querySelector('meta[name="description"]');
-            const descriptionContent = Array.isArray(product.description) && product.description.length > 0
-                ? product.description.map((d: { content: string }) => d.content).join(' ')
-                : '';
-            const description = product.metaDescription || descriptionContent || entityDescription;
-
-            if (metaDescription) {
-                metaDescription.setAttribute('content', description);
-            } else {
-                metaDescription = document.createElement('meta');
-                metaDescription.setAttribute('name', 'description');
-                metaDescription.setAttribute('content', description);
-                document.getElementsByTagName('head')[0].appendChild(metaDescription);
-            }
-
-            // Update or create meta keywords
-            if (product.focusKeywords || product.metaKeywords) {
-                const keywords = [product.focusKeywords, product.metaKeywords].filter(Boolean).join(', ');
-                let metaKeywords = document.querySelector('meta[name="keywords"]');
-
-                if (metaKeywords) {
-                    metaKeywords.setAttribute('content', keywords);
-                } else {
-                    metaKeywords = document.createElement('meta');
-                    metaKeywords.setAttribute('name', 'keywords');
-                    metaKeywords.setAttribute('content', keywords);
-                    document.getElementsByTagName('head')[0].appendChild(metaKeywords);
-                }
-            }
-
-            // Add Open Graph tags
-            const ogTitle = product.ogTitle || product.metaTitle || product.title || '';
-            const ogDescriptionContent = Array.isArray(product.description) && product.description.length > 0
-                ? product.description.map((d: { content: string }) => d.content).join(' ')
-                : '';
-            const ogDescription = product.ogDescription || product.metaDescription || ogDescriptionContent || '';
-            const ogImage = product.ogImage || (product.images && product.images.length > 0 ? product.images[0] : '');
-
-            if (ogTitle) {
-                let ogTitleTag = document.querySelector('meta[property="og:title"]');
-                if (ogTitleTag) {
-                    ogTitleTag.setAttribute('content', ogTitle);
-                } else {
-                    ogTitleTag = document.createElement('meta');
-                    ogTitleTag.setAttribute('property', 'og:title');
-                    ogTitleTag.setAttribute('content', ogTitle);
-                    document.getElementsByTagName('head')[0].appendChild(ogTitleTag);
-                }
-            }
-
-            if (ogDescription) {
-                let ogDescTag = document.querySelector('meta[property="og:description"]');
-                if (ogDescTag) {
-                    ogDescTag.setAttribute('content', ogDescription);
-                } else {
-                    ogDescTag = document.createElement('meta');
-                    ogDescTag.setAttribute('property', 'og:description');
-                    ogDescTag.setAttribute('content', ogDescription);
-                    document.getElementsByTagName('head')[0].appendChild(ogDescTag);
-                }
-            }
-
-            if (ogImage) {
-                let ogImageTag = document.querySelector('meta[property="og:image"]');
-                if (ogImageTag) {
-                    ogImageTag.setAttribute('content', ogImage);
-                } else {
-                    ogImageTag = document.createElement('meta');
-                    ogImageTag.setAttribute('property', 'og:image');
-                    ogImageTag.setAttribute('content', ogImage);
-                    document.getElementsByTagName('head')[0].appendChild(ogImageTag);
-                }
-            }
-        }
-
-        // Cleanup function to reset to default when component unmounts
-        return () => {
-            document.title = 'SRK FENCE - High Security Fencing Solutions';
-            const defaultDesc = document.querySelector('meta[name="description"]');
-            if (defaultDesc) {
-                defaultDesc.setAttribute('content', entityDescription);
-            }
-        };
-    }, [product]);
 
     if (loading) {
         return (
@@ -985,6 +901,17 @@ export default function ProductDetailsPage({ productId }: ProductDetailsPageProp
                 </div>
             </section>
 
+            {catalogueSlug && catalogueProfile(catalogueSlug) && (
+                <section className="border-t bg-background py-12">
+                    <div className="container mx-auto px-4 max-w-5xl">
+                        <h2 className="text-2xl font-bold mb-4">Related product and country enquiries</h2>
+                        <Link className="text-primary underline" href={`/products/${catalogueProfile(catalogueSlug)!.parent}`}>Compare the related fence range</Link>
+                        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mt-5">
+                            {countryPages.map(country => <Link key={country.slug} href={`/countries/${country.slug}/${catalogueProfile(catalogueSlug)!.market}`} className="rounded-md border p-3 hover:text-primary">{country.country} fencing enquiries</Link>)}
+                        </div>
+                    </div>
+                </section>
+            )}
             {/* Call to Action */}
             <section className="py-20 bg-primary text-primary-foreground">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-10">
@@ -1021,3 +948,4 @@ export default function ProductDetailsPage({ productId }: ProductDetailsPageProp
         </SiteLayout>
     );
 }
+

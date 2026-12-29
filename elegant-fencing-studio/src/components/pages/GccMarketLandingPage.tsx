@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, FileText, MapPin, ShieldCheck } from 'lucide-react';
+import { catalogueProfiles } from '@/lib/catalogueSeo';
 import SiteLayout from '@/components/SiteLayout';
 import CountryMarketGuide from '@/components/pages/CountryMarketGuide';
 import StructuredData from '@/components/StructuredData';
@@ -80,6 +81,9 @@ function CountryLinks({ country, currentSlug }: { country: CountryPage; currentS
         <Link className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={`/countries/${country.slug}`}>
           Fencing Supplier in {country.country}
         </Link>
+        {catalogueProfiles.filter(item => item.market === currentSlug).map(item => (
+          <Link key={item.slug} className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={`/products/${item.slug}`}>{item.label} – product specifications</Link>
+        ))}
         {products.map((item) => (
           <Link key={item.slug} className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={getCountryProductUrl(country.slug, item.slug)}>
             {item.name} in {country.country}
