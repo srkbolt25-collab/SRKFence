@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, FileText, MapPin, ShieldCheck } from 'lucide-react';
 import SiteLayout from '@/components/SiteLayout';
+import CountryMarketGuide from '@/components/pages/CountryMarketGuide';
 import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -100,6 +101,7 @@ export default function CountryLandingPage({ country }: CountryLandingPageProps)
                 </CardContent>
               </Card>
 
+              <CountryMarketGuide country={country} />
               <Card className="rounded-2xl border-border bg-background shadow-sm">
                 <CardHeader><CardTitle className="text-2xl">Request a Fencing Quote</CardTitle></CardHeader>
                 <CardContent className="space-y-4 text-muted-foreground">

@@ -6,10 +6,11 @@ import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ProductSeoPage } from '@/lib/seo';
+import { countryPages } from '@/lib/seo';
+import { gccProductPages, getCountryProductUrl } from '@/lib/gccPages';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
-  buildProductSchema,
   buildServiceSchema,
   getProductKeywordSet,
 } from '@/lib/seo';
@@ -20,12 +21,13 @@ type ProductSeoLandingPageProps = {
 
 export default function ProductSeoLandingPage({ product }: ProductSeoLandingPageProps) {
   const targetedKeywords = getProductKeywordSet(product);
+  const regionalPage = gccProductPages.find(item => item.slug === product.slug) ?? gccProductPages.find(item => item.productHref === `/products/${product.slug}`);
 
   return (
     <>
       <StructuredData
         data={[
-          buildProductSchema(product),
+          // Quote-only pages have no verified price or review; use honest supply Service markup.
           buildFaqSchema([...product.faqs, ...(product.buyerQuestions || [])]),
           buildServiceSchema(product.h1, product.shortDescription, `/products/${product.slug}`, undefined, targetedKeywords),
           buildBreadcrumbSchema([
@@ -246,7 +248,15 @@ export default function ProductSeoLandingPage({ product }: ProductSeoLandingPage
                 </CardContent>
               </Card>
 
-              {product.availableMarkets && product.availableMarkets.length > 0 && (
+              {regionalPage && (
+                <Card className="rounded-lg border-border">
+                  <CardHeader><CardTitle className="text-xl">{product.name} – Country Enquiries</CardTitle></CardHeader>
+                  <CardContent className="grid gap-2 sm:grid-cols-2">
+                    {countryPages.map(country => <Link key={country.slug} href={getCountryProductUrl(country.slug, regionalPage.slug)} className="rounded-md border border-border px-3 py-3 text-sm font-semibold hover:border-primary hover:text-primary">{product.name} in {country.country}</Link>)}
+                  </CardContent>
+                </Card>
+              )}
+              {!regionalPage && product.availableMarkets && product.availableMarkets.length > 0 && (
                 <Card className="rounded-lg border-border">
                   <CardHeader>
                     <CardTitle className="text-xl">This Product Is Available In</CardTitle>

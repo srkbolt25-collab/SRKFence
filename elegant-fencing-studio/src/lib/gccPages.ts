@@ -385,24 +385,24 @@ export function getAllGccLandingPaths() {
   ];
 }
 
-export function getRelatedProductLinks(productPage: GccProductPage): LinkItem[] {
+export function getRelatedProductLinks(productPage: GccProductPage, countrySlug?: string): LinkItem[] {
   return productPage.relatedProductSlugs.map((slug) => {
     const product = productSeoPages.find((item) => item.slug === slug);
     const matrixProduct = gccProductPages.find((item) => item.slug === slug);
     return {
       label: product?.name || matrixProduct?.name || slug.replace(/-/g, ' '),
-      href: product?.slug ? `/products/${product.slug}` : matrixProduct?.productHref || '/products',
+      href: countrySlug && matrixProduct ? getCountryProductUrl(countrySlug, matrixProduct.slug) : product?.slug ? `/products/${product.slug}` : matrixProduct?.productHref || '/products',
     };
   });
 }
 
-export function getApplicationProductLinks(applicationPage: GccApplicationPage): LinkItem[] {
+export function getApplicationProductLinks(applicationPage: GccApplicationPage, countrySlug?: string): LinkItem[] {
   return applicationPage.recommendedProductSlugs.map((slug) => {
     const productPage = gccProductPages.find((item) => item.slug === slug);
     const productSeo = productSeoPages.find((item) => item.slug === slug);
     return {
       label: productPage?.name || productSeo?.name || slug.replace(/-/g, ' '),
-      href: productPage?.productHref || (productSeo ? `/products/${productSeo.slug}` : '/products'),
+      href: countrySlug && productPage ? getCountryProductUrl(countrySlug, productPage.slug) : productPage?.productHref || (productSeo ? `/products/${productSeo.slug}` : '/products'),
     };
   });
 }

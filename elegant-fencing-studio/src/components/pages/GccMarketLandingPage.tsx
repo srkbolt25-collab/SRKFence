@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, FileText, MapPin, ShieldCheck } from 'lucide-react';
 import SiteLayout from '@/components/SiteLayout';
+import CountryMarketGuide from '@/components/pages/CountryMarketGuide';
 import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -65,21 +66,26 @@ function RfqBox({ country, checklist, title }: { country: CountryPage; checklist
 }
 
 function CountryLinks({ country, currentSlug }: { country: CountryPage; currentSlug: string }) {
+  const currentProduct = gccProductPages.find(item => item.slug === currentSlug);
+  const currentApplication = gccApplicationPages.find(item => item.slug === currentSlug);
+  const relatedProductSlugs = currentProduct?.relatedProductSlugs ?? currentApplication?.recommendedProductSlugs ?? [];
+  const products = gccProductPages.filter(item => item.slug !== currentSlug && relatedProductSlugs.includes(item.slug));
+  const applications = gccApplicationPages.filter(item => item.slug !== currentSlug && (currentProduct ? item.recommendedProductSlugs.includes(currentSlug) : item.recommendedProductSlugs.some(slug => relatedProductSlugs.includes(slug))));
   return (
     <Card className="rounded-2xl border-border bg-background shadow-sm">
       <CardHeader>
-        <CardTitle className="text-xl">Products & Applications You May Need in {country.country}</CardTitle>
+        <CardTitle className="text-xl">Related Products & Applications in {country.country}</CardTitle>
       </CardHeader>
       <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         <Link className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={`/countries/${country.slug}`}>
           Fencing Supplier in {country.country}
         </Link>
-        {gccProductPages.filter((item) => item.slug !== currentSlug).slice(0, 4).map((item) => (
+        {products.map((item) => (
           <Link key={item.slug} className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={getCountryProductUrl(country.slug, item.slug)}>
             {item.name} in {country.country}
           </Link>
         ))}
-        {gccApplicationPages.filter((item) => item.slug !== currentSlug).slice(0, 4).map((item) => (
+        {applications.map((item) => (
           <Link key={item.slug} className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={getCountryApplicationUrl(country.slug, item.slug)}>
             {item.name} in {country.country}
           </Link>
@@ -178,6 +184,7 @@ export default function GccMarketLandingPage(props: Props) {
                   </CardContent>
                 </Card>
 
+                <CountryMarketGuide country={country} topic={page} />
                 <RfqBox country={country} checklist={page.quoteChecklist} title={`${page.name} Quote Checklist`} />
               </div>
 
@@ -185,7 +192,7 @@ export default function GccMarketLandingPage(props: Props) {
                 <Card className="rounded-2xl border-border bg-background shadow-sm">
                   <CardHeader><CardTitle className="text-xl">Products You May Also Need</CardTitle></CardHeader>
                   <CardContent className="grid gap-2">
-                    {getRelatedProductLinks(page).map((link) => <Link key={link.href} href={link.href} className="rounded-lg bg-muted px-4 py-3 font-semibold text-muted-foreground hover:bg-primary hover:text-primary-foreground">{link.label}</Link>)}
+                    {getRelatedProductLinks(page, country.slug).map((link) => <Link key={link.href} href={link.href} className="rounded-lg bg-muted px-4 py-3 font-semibold text-muted-foreground hover:bg-primary hover:text-primary-foreground">{link.label}</Link>)}
                   </CardContent>
                 </Card>
                 <Card className="rounded-2xl border-border bg-background shadow-sm">
@@ -217,7 +224,7 @@ export default function GccMarketLandingPage(props: Props) {
     question: faq.question.replace(/\?$/, ` in ${country.country}?`),
     answer: `${faq.answer} SRK Fence can review ${country.country} project requirements based on site layout, delivery city, material exposure and installation scope.`,
   }));
-  const productLinks = getApplicationProductLinks(page);
+  const productLinks = getApplicationProductLinks(page, country.slug);
 
   return (
     <>
@@ -255,6 +262,7 @@ export default function GccMarketLandingPage(props: Props) {
 
               <Card className="rounded-2xl border-border bg-background shadow-sm"><CardHeader><CardTitle className="text-2xl">Recommended Fencing Systems</CardTitle></CardHeader><CardContent className="grid gap-3 sm:grid-cols-2">{productLinks.map((link) => <Link key={link.href} href={link.href} className="flex items-start gap-3 rounded-lg border border-border p-4 font-semibold hover:border-primary hover:text-primary"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{link.label}</Link>)}</CardContent></Card>
 
+              <CountryMarketGuide country={country} topic={page} />
               <RfqBox country={country} checklist={page.projectRequirements} title={`${page.name} Quote Checklist`} />
             </div>
             <aside className="space-y-6">

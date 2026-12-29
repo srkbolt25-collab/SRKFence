@@ -24,6 +24,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import SiteLayout from '@/components/SiteLayout';
+import CountryMarketGuide from '@/components/pages/CountryMarketGuide';
 import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import {
@@ -234,7 +235,7 @@ export default function PvcCoatedChainLinkPage({ product, country }: Props) {
                 Fencing solutions for a safer tomorrow
               </div>
               <h1 className="max-w-xl text-4xl font-black leading-[0.98] tracking-tight text-[#0c3151] sm:text-5xl lg:text-[3.55rem]">
-                PVC Coated<br className="hidden sm:block" /> Chain Link Fence
+                PVC Coated<br className="hidden sm:block" /> Chain Link Fence{country && <span className="block text-3xl sm:text-4xl"> in {country.country}</span>}
               </h1>
               <p className="mt-5 max-w-xl text-lg font-bold leading-snug text-[#2d4b63]">
                 Durable perimeter fencing for industrial, commercial, residential and infrastructure projects.
@@ -432,7 +433,7 @@ export default function PvcCoatedChainLinkPage({ product, country }: Props) {
                   For {country.country} enquiries, the PVC coated chain link fence specification can be reviewed around project length, height, mesh opening, wire diameter, post and gate requirements, security topping and the required supply or installation scope.
                 </p>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
-                  Country focus: {country.buyerIntent}
+                  <Link className="font-semibold text-primary underline-offset-4 hover:underline" href={`/countries/${country.slug}`}>Fencing solutions in {country.country}</Link> · <Link className="font-semibold text-primary underline-offset-4 hover:underline" href={`/countries/${country.slug}/chain-link-fence`}>Chain link options</Link> · <Link className="font-semibold text-primary underline-offset-4 hover:underline" href="/products/pvc-coated-chain-link-fence">Full technical product details</Link>
                 </p>
               </div>
               <div>
@@ -445,6 +446,7 @@ export default function PvcCoatedChainLinkPage({ product, country }: Props) {
                   ))}
                 </div>
               </div>
+              <div className="lg:col-span-2"><CountryMarketGuide country={country} topic={{ slug: 'pvc-coated-chain-link-fence', name: product.name }} /></div>
             </div>
           </section>
         )}

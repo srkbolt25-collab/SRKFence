@@ -35,7 +35,8 @@ const applicationRoutes = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+  // Lastmod should reflect real changes, never the time the sitemap is requested.
+  const marketContentUpdated = '2026-12-29';
   const productRoutes = productSeoPages.map((product) => `/products/${product.slug}`);
   const baseCountryRoutes = countryPages.map((country) => `/countries/${country.slug}`);
   const gccLandingRoutes = getAllGccLandingPaths();
@@ -43,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const siteRoutes = routes.map((route) => ({
     url: `${siteUrl}${route}`,
-    lastModified: now,
+    ...(route.startsWith('/countries/') || route.startsWith('/products/') ? { lastModified: marketContentUpdated } : {}),
     changeFrequency: route === '' ? ('weekly' as const) : ('monthly' as const),
     priority: route === '' ? 1 : route.startsWith('/countries') ? 0.9 : route.startsWith('/products') ? 0.85 : 0.7,
   }));
