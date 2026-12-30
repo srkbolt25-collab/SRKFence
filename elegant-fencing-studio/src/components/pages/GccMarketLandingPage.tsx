@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, FileText, MapPin, ShieldCheck } from 'lucide-react';
 import { catalogueProfiles } from '@/lib/catalogueSeo';
+import { weldedMeshVariantLinks } from '@/lib/weldedMeshVariants';
 import SiteLayout from '@/components/SiteLayout';
 import CountryMarketGuide from '@/components/pages/CountryMarketGuide';
 import StructuredData from '@/components/StructuredData';
@@ -82,6 +83,7 @@ function CountryLinks({ country, currentSlug }: { country: CountryPage; currentS
           Fencing Supplier in {country.country}
         </Link>
         {currentSlug === 'chain-link-fence' && <Link className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href="/products/gi-chain-link-fence">GI Chain Link Fence – galvanized mesh specifications</Link>}
+        {currentSlug === 'welded-mesh-fence' && weldedMeshVariantLinks.map(item => <Link key={item.href} className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={item.href}>{item.label} – product specifications</Link>)}
         {catalogueProfiles.filter(item => item.market === currentSlug).map(item => (
           <Link key={item.slug} className="rounded-lg border border-border px-4 py-3 font-semibold hover:border-primary hover:text-primary" href={`/products/${item.slug}`}>{item.label} – product specifications</Link>
         ))}

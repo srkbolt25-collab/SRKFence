@@ -1,4 +1,5 @@
 import { catalogueProfiles } from '@/lib/catalogueSeo';
+import { weldedMeshVariantLinks } from '@/lib/weldedMeshVariants';
 import type { MetadataRoute } from 'next';
 import { countryPages, productSeoPages, siteUrl } from '@/lib/seo';
 import { getAllGccLandingPaths } from '@/lib/gccPages';
@@ -39,6 +40,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Lastmod should reflect real changes, never the time the sitemap is requested.
   const marketContentUpdated = '2026-12-29';
   const giChainLinkUpdated = '2026-12-30';
+  const meshUpdated = '2026-12-30';
+  const meshRoutes = new Set(['/products', '/products/welded-mesh-fence', ...weldedMeshVariantLinks.map(item => item.href), ...countryPages.map(country => `/countries/${country.slug}/welded-mesh-fence`)]);
   const productRoutes = [...productSeoPages, ...catalogueProfiles].map((product) => `/products/${product.slug}`);
   const baseCountryRoutes = countryPages.map((country) => `/countries/${country.slug}`);
   const gccLandingRoutes = getAllGccLandingPaths();
@@ -46,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const siteRoutes = routes.map((route) => ({
     url: `${siteUrl}${route}`,
-    ...(route.startsWith('/countries/') || route.startsWith('/products/') || route.startsWith('/applications/') ? { lastModified: route === '/products/gi-chain-link-fence' || /^\/countries\/[^/]+\/chain-link-fence$/.test(route) ? giChainLinkUpdated : marketContentUpdated } : {}),
+    ...(meshRoutes.has(route) ? { lastModified: meshUpdated } : route.startsWith('/countries/') || route.startsWith('/products/') || route.startsWith('/applications/') ? { lastModified: route === '/products/gi-chain-link-fence' || /^\/countries\/[^/]+\/chain-link-fence$/.test(route) ? giChainLinkUpdated : marketContentUpdated } : {}),
     changeFrequency: route === '' ? ('weekly' as const) : ('monthly' as const),
     priority: route === '' ? 1 : route.startsWith('/countries') ? 0.9 : route.startsWith('/products') ? 0.85 : 0.7,
   }));

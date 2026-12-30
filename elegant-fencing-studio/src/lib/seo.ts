@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { weldedMeshVariants, weldedMeshVariantLinks } from './weldedMeshVariants';
 
 export const siteUrl = 'https://www.srkfencing.com';
 export const companyName = 'SRK Fence';
@@ -58,6 +59,10 @@ export type ProductSeoPage = {
   internalLinks: LinkItem[];
   faqs: FaqItem[];
   rfqPrompt: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  regionalMarketSlug?: string;
+  marketNotes?: Record<string, string>;
   imageGallery?: Array<{ src: string; alt: string; caption: string }>;
   materialOptions?: Array<{ title: string; description: string; bullets: string[] }>;
   keyFeatures?: string[];
@@ -472,6 +477,7 @@ export const productSeoPages: ProductSeoPage[] = [
       { label: 'Schools & Public Parks', href: '/applications/schools-public-parks' },
     ],
     internalLinks: [
+      ...weldedMeshVariantLinks,
       { label: 'Anti-Climb 358 Fence', href: '/products/anti-climb-358-fence' },
       { label: 'Steel & Metal Fencing', href: '/products/steel-metal-fencing' },
       { label: 'Security Fencing in Saudi Arabia', href: '/countries/saudi-arabia' },
@@ -496,6 +502,7 @@ export const productSeoPages: ProductSeoPage[] = [
     rfqPrompt:
       'For a welded mesh fence quote, share panel height, fence length, mesh opening, wire diameter, coating, post type, gates, delivery location and installation requirement.',
   },
+  ...weldedMeshVariants,
   {
     slug: 'anti-climb-358-fence',
     name: 'Anti-Climb 358 Fence',

@@ -22,7 +22,7 @@ type ProductSeoLandingPageProps = {
 
 export default function ProductSeoLandingPage({ product }: ProductSeoLandingPageProps) {
   const targetedKeywords = getProductKeywordSet(product);
-  const regionalPage = gccProductPages.find(item => item.slug === product.slug) ?? gccProductPages.find(item => item.productHref === `/products/${product.slug}`) ?? (product.slug === 'gi-chain-link-fence' ? gccProductPages.find(item => item.slug === 'chain-link-fence') : undefined);
+  const regionalPage = gccProductPages.find(item => item.slug === product.slug) ?? gccProductPages.find(item => item.productHref === `/products/${product.slug}`) ?? (product.regionalMarketSlug ? gccProductPages.find(item => item.slug === product.regionalMarketSlug) : undefined) ?? (product.slug === 'gi-chain-link-fence' ? gccProductPages.find(item => item.slug === 'chain-link-fence') : undefined);
 
   return (
     <>
@@ -78,15 +78,18 @@ export default function ProductSeoLandingPage({ product }: ProductSeoLandingPage
                 </Button>
               </div>
             </div>
-            <div className="relative min-h-[320px] overflow-hidden rounded-lg border border-border bg-muted shadow-sm">
+            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-muted shadow-sm">
+              <div className="relative min-h-[320px] flex-1">
               <Image
                 src={product.image}
-                alt={`${product.name} supplier in Dubai UAE`}
+                alt={product.imageAlt ?? `${product.name} supplier in Dubai UAE`}
                 fill
                 className="object-contain p-2"
                 sizes="(max-width: 1024px) 100vw, 520px"
                 priority
               />
+              </div>
+              {product.imageCaption && <p className="border-t border-border bg-background px-4 py-3 text-sm leading-relaxed text-muted-foreground">{product.imageCaption}</p>}
             </div>
           </div>
         </section>
@@ -253,7 +256,7 @@ export default function ProductSeoLandingPage({ product }: ProductSeoLandingPage
                 <Card className="rounded-lg border-border">
                   <CardHeader><CardTitle className="text-xl">{product.name} – Country Enquiries</CardTitle></CardHeader>
                   <CardContent className="grid gap-2 sm:grid-cols-2">
-                    {countryPages.map(country => <Link key={country.slug} href={getCountryProductUrl(country.slug, regionalPage.slug)} className="rounded-md border border-border px-3 py-3 text-sm font-semibold hover:border-primary hover:text-primary">{product.slug === 'gi-chain-link-fence' ? 'Chain Link Fencing' : product.name} in {country.country}</Link>)}
+                    {countryPages.map(country => <Link key={country.slug} href={getCountryProductUrl(country.slug, regionalPage.slug)} className="rounded-md border border-border px-3 py-3 text-sm font-semibold hover:border-primary hover:text-primary"><span>{product.regionalMarketSlug ? 'Welded Mesh Fencing' : product.slug === 'gi-chain-link-fence' ? 'Chain Link Fencing' : product.name} in {country.country}</span>{product.marketNotes?.[country.slug] && <span className="mt-1 block text-xs font-normal leading-relaxed text-muted-foreground">{product.marketNotes[country.slug]}</span>}</Link>)}
                   </CardContent>
                 </Card>
               )}
