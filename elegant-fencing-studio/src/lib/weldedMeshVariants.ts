@@ -15,13 +15,14 @@ const pvc = { label: 'PVC Coated Welded Mesh', href: '/products/pvc-coated-welde
 const catalogue3D = { label: '3D V-bending welded mesh fence – catalogue specifications', href: threeD };
 const catalogueSquare = { label: 'Square Welded Fence – catalogue specifications', href: square };
 const antiClimb = { label: 'Anti-Climb 358 Fence', href: '/products/anti-climb-358-fence' };
+const twoDThreeD = { label: '2D & 3D Welded Fence', href: '/products/2d-3d-welded-fence' };
 const commercial = { label: 'Commercial & Industrial Fencing', href: '/applications/commercial-industrial' };
 const warehouse = { label: 'Warehouses & Logistics Centres', href: '/applications/warehouses-logistic-centers' };
 const residential = { label: 'Residential Fencing', href: '/applications/residential-fencing' };
 const parks = { label: 'Schools & Public Parks', href: '/applications/schools-public-parks' };
 const boundary = { label: 'Boundary Security Fencing', href: '/applications/boundary-security-fencing' };
 
-export const weldedMeshVariantLinks = [gi, ms, pvc];
+export const weldedMeshVariantLinks = [gi, ms, pvc, twoDThreeD];
 
 export const weldedMeshVariants: ProductSeoPage[] = [
   {
@@ -30,14 +31,14 @@ export const weldedMeshVariants: ProductSeoPage[] = [
     category: 'Welded Mesh Fencing',
     primaryKeyword: 'GI welded mesh supplier',
     secondaryKeywords: ['galvanized welded wire mesh', 'galvanised welded mesh fence', 'GI welded mesh panels', 'zinc coated welded mesh', 'galvanized steel mesh fencing'],
-    metaTitle: 'GI Welded Mesh Supplier | Galvanized Mesh | SRK Fence',
-    metaDescription: 'Specify GI welded wire mesh and galvanized fence panels with SRK Fence. Request a project quote for UAE, Bahrain, Qatar, Kuwait, Saudi Arabia, Iraq, Oman or Jordan.',
+    metaTitle: "GI Welded Mesh Supplier UAE | Galvanized Fence Panels | SRK Fence",
+    metaDescription: "UAE-made GI welded mesh and galvanized fence panels from SRK Fence. Specify wire diameter, aperture, zinc coating and panel dimensions for your project.",
     h1: 'GI Welded Mesh',
     shortDescription: 'Galvanized welded steel wire mesh for perimeter panels, site boundaries and industrial enclosures. Specify the mesh opening, wire diameter, zinc finish and complete fence system to suit your project.',
-    intro: 'GI welded mesh is a grid of steel wires joined at their intersections and protected by a zinc-based galvanized finish. Unlike chain link mesh, the welded intersections form a rigid grid rather than an interwoven diamond pattern. For procurement, the term GI alone is not a complete technical specification: the buyer needs to define the wire diameter, aperture, zinc coating requirement, panel dimensions and how the mesh connects to posts or framing. SRK Fence invites project enquiries for GI welded mesh across the UAE, Bahrain, Qatar, Kuwait, Saudi Arabia, Iraq, Oman and Jordan. Our existing welded fence catalogue includes galvanized steel options; the final mesh construction, coating process, country of manufacture and system scope must be confirmed against the specific quotation.',
+    intro: "GI welded mesh is a grid of steel wires joined at their intersections and protected by a specified zinc-based galvanized finish. SRK Fence supplies UAE-made GI welded mesh for project-specific panels and fence systems. Define wire diameter, aperture, zinc coating, panel dimensions and post connection in the enquiry so the offer matches the application.",
     image: galvanizedExample,
     imageAlt: 'Silver-finish welded mesh fence panel from the SRK Fence 3D catalogue',
-    imageCaption: 'Existing SRK Fence 3D mesh catalogue reference. Confirm the required GI coating process and panel specification in your quote.',
+    imageCaption: "UAE-made welded mesh range. Confirm the required GI coating process, wire and panel specification in your quote.",
     regionalMarketSlug: 'welded-mesh-fence',
     specs: [
       { label: 'Base material', value: 'Steel wire with specified zinc coating; grade as per project requirements' },
@@ -63,7 +64,7 @@ export const weldedMeshVariants: ProductSeoPage[] = [
       'For high-security sites, specify an engineered anti-climb system instead of relying on a GI finish alone.',
     ],
     applications: [commercial, warehouse, boundary, parks],
-    internalLinks: [parent, ms, pvc, catalogue3D, catalogueSquare, antiClimb],
+    internalLinks: [parent, ms, pvc, twoDThreeD, catalogue3D, catalogueSquare, antiClimb],
     faqs: [
       { question: 'What is GI welded mesh?', answer: 'GI welded mesh refers to galvanized steel wire mesh whose intersecting wires are welded into a grid. In fence applications the grid is fixed to a supporting frame or post system. The galvanized finish and its acceptance criteria should be specified separately from the aperture and wire thickness.' },
       { question: 'Is GI welded mesh suitable for coastal projects?', answer: 'A zinc finish may be suitable depending on salt exposure, wetting, coating mass and maintenance. For a coastal site, describe the environment and ask for an appropriate finish; a duplex or polymer-coated system may also be worth evaluating. No single coating life can be guaranteed from the term GI.' },
@@ -98,11 +99,11 @@ export const weldedMeshVariants: ProductSeoPage[] = [
     category: 'Welded Mesh Fencing',
     primaryKeyword: 'MS welded mesh supplier',
     secondaryKeywords: ['mild steel welded mesh', 'MS welded wire mesh panels', 'mild steel wire mesh fence', 'steel welded grid', 'MS mesh enclosure'],
-    metaTitle: 'MS Welded Mesh Supplier | Mild Steel Mesh | SRK Fence',
-    metaDescription: 'Request MS welded mesh for enclosures, partitions and fence projects. Specify mild steel wire, mesh size and finish for all eight SRK Fence target markets.',
+    metaTitle: "MS Welded Mesh Supplier UAE | Mild Steel Mesh | SRK Fence",
+    metaDescription: "UAE-made MS welded mesh for fence panels, enclosures and partitions. Define steel grade, aperture, wire diameter and protective finish for a project quote.",
     h1: 'MS Welded Mesh',
     shortDescription: 'Mild steel welded wire mesh for fabricated fence panels, enclosures, partitions and project-specific steel mesh assemblies. Define the base steel, geometry and surface protection before ordering.',
-    intro: 'MS welded mesh is a welded grid manufactured from mild steel wire. Buyers often choose a mild steel base when planning frames, fabricated partitions, enclosures or fence assemblies, because the exact shape and finish can be specified to match the design. MS does not automatically mean galvanized, coated or suitable for an outdoor perimeter. A procurement document should distinguish the steel grade, wire diameter, clear opening, mesh dimensions and surface finish. Where steel is exposed to moisture or corrosive environments, specify a protective system appropriate to the site. SRK Fence accepts MS welded mesh enquiries for UAE, Bahrain, Qatar, Kuwait, Saudi Arabia, Iraq, Oman and Jordan; low-carbon steel wire is identified in our existing welded fencing catalogue, while the final MS grade, actual finish and dimensions must be agreed for each order.',
+    intro: "MS welded mesh is a welded grid manufactured from mild steel wire. SRK Fence supplies UAE-made MS welded mesh for fence panels, fabricated enclosures and partitions. Identify the steel grade, wire diameter, clear opening, mesh dimensions and surface finish; MS alone does not define corrosion protection or outdoor suitability.",
     image: rectangleExample,
     imageAlt: 'Existing rectangular welded mesh profile illustrations from the SRK Fence catalogue',
     imageCaption: 'Related rectangular welded mesh geometry from the SRK Fence catalogue, for design reference only. It is not a photograph of bare MS mesh.',
@@ -131,7 +132,7 @@ export const weldedMeshVariants: ProductSeoPage[] = [
       'Protect the mesh from damage during storage, transport and installation; agree responsibility for finish repairs.',
     ],
     applications: [commercial, warehouse, boundary, residential],
-    internalLinks: [parent, gi, pvc, catalogueSquare, catalogue3D, antiClimb],
+    internalLinks: [parent, gi, pvc, twoDThreeD, catalogueSquare, catalogue3D, antiClimb],
     faqs: [
       { question: 'What is MS welded mesh?', answer: 'MS welded mesh is a grid of mild steel wires welded at their intersections. It is a description of the steel base and fabrication method, not a coating specification. Establish the grade, aperture, dimensions, weld quality and finish on the order.' },
       { question: 'Can MS welded mesh be used outdoors?', answer: 'Mild steel can corrode when exposed to moisture. An outdoor application needs a coating or protection system appropriate for its exposure, plus suitable fixings and inspection. Ask SRK Fence to review your project finish requirements before selection.' },
@@ -166,11 +167,11 @@ export const weldedMeshVariants: ProductSeoPage[] = [
     category: 'Welded Mesh Fencing',
     primaryKeyword: 'PVC coated welded mesh supplier',
     secondaryKeywords: ['PVC coated welded wire mesh', 'PVC coated welded mesh fence', 'green welded mesh panels', 'polymer coated steel mesh fencing', 'PVC coated 3D welded fence'],
-    metaTitle: 'PVC Coated Welded Mesh Supplier | SRK Fence',
-    metaDescription: 'Specify PVC coated welded steel mesh for visible perimeter fencing. Request coating, colour, aperture and panel quotes across the UAE and seven regional markets.',
+    metaTitle: "PVC Coated Welded Mesh Supplier UAE | SRK Fence",
+    metaDescription: "UAE-made PVC-coated welded mesh for perimeter fencing. Specify the wire substrate, aperture, finished wire diameter, colour and panel dimensions for a quote.",
     h1: 'PVC Coated Welded Mesh',
     shortDescription: 'Polymer-coated welded steel mesh for clean-looking perimeter fences, landscaped boundaries and commercial sites. Specify the PVC coating, underlying wire, colour and panel geometry for the actual exposure.',
-    intro: 'PVC coated welded mesh consists of a welded steel wire grid with a specified polyvinyl chloride finish. Buyers select this type of mesh when a defined colour and protected steel surface are important in addition to visibility through the fence. PVC coating is not identical to polyester powder coating, even where the finished panels look similar. The order should explicitly identify the coating material, steel substrate, core and finished wire diameter, required colour and treatment of welds or cut edges. SRK Fence’s existing made-in-UAE 3D V-bending welded wire mesh fence catalogue lists galvanized steel and PVC-coated or alternative polyester finish options for that specific system. For projects in the UAE, Bahrain, Qatar, Kuwait, Saudi Arabia, Iraq, Oman and Jordan, request the PVC construction and supporting specifications in the quotation rather than assuming every pictured panel has the same finish or manufacturing origin.',
+    intro: "PVC-coated welded mesh consists of a welded steel wire grid with a specified PVC finish. SRK Fence supplies UAE-made PVC-coated welded mesh for perimeter fence projects where a defined colour and protected steel surface are required. Confirm the substrate, coating material, finished wire diameter, aperture, colour and weld or cut-edge treatment in the quotation.",
     image: greenExample,
     imageAlt: 'Green 3D welded perimeter mesh panels from the SRK Fence product catalogue',
     imageCaption: 'SRK Fence 3D welded panel catalogue reference. The catalogue lists PVC and polyester finish options; confirm PVC as the selected coating in your quotation.',
@@ -204,7 +205,7 @@ export const weldedMeshVariants: ProductSeoPage[] = [
       'PVC-coated mesh is not ECO PVC hoarding: this is an open steel wire grid, not a solid construction-site screen.',
     ],
     applications: [commercial, residential, parks, warehouse],
-    internalLinks: [parent, gi, ms, catalogue3D, catalogueSquare, antiClimb],
+    internalLinks: [parent, gi, ms, twoDThreeD, catalogue3D, catalogueSquare, antiClimb],
     faqs: [
       { question: 'What is PVC coated welded mesh?', answer: 'It is welded steel wire mesh finished with a specified PVC layer. The underlying wire and coating process need to be stated independently. Panel geometry, colour and fixing details are determined by the intended use and approved project specification.' },
       { question: 'Is PVC coating the same as powder coating?', answer: 'No. PVC is polyvinyl chloride; a polyester powder coating is a different finish chemistry and process. The two can look similar, so request the exact material, coating thickness and acceptance documentation when comparing quotes.' },
