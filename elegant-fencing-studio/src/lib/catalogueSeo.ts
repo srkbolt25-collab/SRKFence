@@ -12,7 +12,6 @@ export const catalogueProfiles = [
     description: 'Square welded mesh fence panels for residential, commercial and industrial perimeters; request mesh opening, wire diameter, panel dimensions and coating.',
     parent: 'welded-mesh-fence', market: 'welded-mesh-fence',
   },
-,
   {
     slug: 'panel-and-post-system',
     label: 'Panel & Post System',
