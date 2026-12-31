@@ -47,7 +47,7 @@ export default function HomeSeoSection() {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <div className="rounded-lg border border-border bg-card p-5">
                 <h3 className="mb-2 text-lg font-bold text-foreground">Who is SRK Fence?</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -122,19 +122,27 @@ export default function HomeSeoSection() {
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
           <div className="rounded-lg border border-border bg-card p-5">
             <h3 className="mb-4 text-xl font-bold text-foreground">Recommended Product by Application</h3>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] text-left text-sm">
+            <div className="grid grid-cols-2 gap-3 md:hidden">
+              {productByApplicationRows.map((row) => (
+                <article key={row.application} className="min-w-0 rounded-lg border border-border/70 bg-background p-3">
+                  <h4 className="break-words text-xs font-bold leading-tight text-foreground">{row.application}</h4>
+                  <p className="mt-2 break-words text-xs leading-5 text-muted-foreground">{row.products}</p>
+                </article>
+              ))}
+            </div>
+            <div className="hidden md:block">
+              <table className="w-full table-fixed text-left text-xs lg:text-sm">
                 <thead className="border-b border-border text-foreground">
                   <tr>
-                    <th className="py-3 pr-4 font-bold">Application</th>
+                    <th className="w-[34%] py-3 pr-3 font-bold">Application</th>
                     <th className="py-3 font-bold">Recommended Products</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/70 text-muted-foreground">
                   {productByApplicationRows.map((row) => (
                     <tr key={row.application}>
-                      <td className="py-3 pr-4 font-semibold text-foreground">{row.application}</td>
-                      <td className="py-3">{row.products}</td>
+                      <td className="break-words py-3 pr-3 font-semibold text-foreground">{row.application}</td>
+                      <td className="break-words py-3">{row.products}</td>
                     </tr>
                   ))}
                 </tbody>
