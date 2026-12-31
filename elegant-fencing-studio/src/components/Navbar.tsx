@@ -131,14 +131,7 @@ function ProductsDropdown({ mobile = false, pathname, onNavigate }: {
         <Link href="/products" onClick={navigate} aria-current={pathname === "/products" ? "page" : undefined} className={`${itemClass("/products")} font-semibold`}>
           All Products
         </Link>
-        <ul className="mt-1 border-t border-border pt-1">
-          <li>
-            <Link href="/products/welded-mesh-fence" onClick={navigate} aria-current={pathname === "/products/welded-mesh-fence" ? "page" : undefined} className={`${itemClass("/products/welded-mesh-fence")} font-semibold`}>
-              Welded Mesh Fence
-            </Link>
-          </li>
-        </ul>
-      </div>
+              </div>
     </details>
   );
 }
