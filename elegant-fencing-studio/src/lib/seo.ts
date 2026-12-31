@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { weldedMeshVariants, weldedMeshVariantLinks } from './weldedMeshVariants';
+import { additionalProductSeoPages } from './fencingProductPages';
 
 export const siteUrl = 'https://www.srkfencing.com';
 export const companyName = 'SRK Fence';
@@ -76,16 +77,20 @@ export const productSeoPages: ProductSeoPage[] = [
     slug: 'chain-link-fence',
     name: 'Chain Link Fence',
     category: 'Wire Fencing',
-    primaryKeyword: 'chain link fence supplier in Dubai',
-    secondaryKeywords: ['chain link fence UAE', 'GI chain link fence', 'PVC coated chain link fence', 'boundary fence Dubai'],
-    metaTitle: 'Chain Link Fence Supplier in Dubai UAE | SRK Fence',
-    metaDescription:
-      'SRK Fence supplies chain link fencing in Dubai and UAE for boundaries, warehouses, farms, schools, sports areas, construction sites and industrial projects.',
+    primaryKeyword: "chain link fence supplier UAE",
+    secondaryKeywords: [
+      "chain link fence UAE",
+      "GI chain link fence",
+      "hot dip galvanized chain link fence",
+      "PVC coated chain link fence",
+      "chain link border fence",
+      "perimeter chain link fencing"
+    ],
+    metaTitle: "Chain Link Fence Supplier UAE | GI & PVC Options | SRK Fence",
+    metaDescription: "SRK Fence supplies hot-dip galvanized and PVC-coated chain link fence for property boundaries, construction sites, warehouses and industrial perimeters across the UAE and GCC.",
     h1: 'Chain Link Fence',
-    shortDescription:
-      'Durable GI and PVC coated chain link fencing for boundaries, construction sites, warehouses, farms, schools and industrial perimeters.',
-    intro:
-      'SRK Fence supplies chain link fencing for Dubai, UAE and GCC projects that need a practical, visible and cost-effective boundary system. Chain link fence is suitable for open perimeters where airflow and visibility matter, while galvanized and PVC coated options help the fence withstand heat, dust, humidity and coastal exposure. Buyers can request custom height, mesh opening, wire diameter, coating, post type, gate requirement and installation support.',
+    shortDescription: "Hot-dip galvanized and PVC-coated chain link fencing for property borders, construction sites, warehouses and industrial perimeters.",
+    intro: "SRK Fence supplies chain link fencing for UAE and GCC boundaries, construction sites, warehouses, farms, schools and industrial perimeters. Choose hot-dip galvanized or PVC-coated mesh and specify the mesh opening, wire diameter, fence height, posts, gates and finish for the site. Share the layout and project requirements so the quotation can be scoped accurately.",
     image: '/applicartion/heavy-duty-chain-link-fence-gcc-supplier.webp',
     specs: [
       { label: 'Typical height', value: '1.2m to 3.0m, custom heights available' },
@@ -103,7 +108,7 @@ export const productSeoPages: ProductSeoPage[] = [
     internalLinks: [
       { label: 'GI Chain Link Fence', href: '/products/gi-chain-link-fence' },
       { label: 'PVC Coated Chain Link Fence', href: '/products/pvc-coated-chain-link-fence' },
-      { label: 'Fencing Supplier in UAE', href: '/countries/uae' },
+      { label: 'Chain Link Border Fence', href: '/products/chain-link-border-fence' },
       { label: 'Request a Quote', href: '/contact' },
     ],
     faqs: [
@@ -452,16 +457,21 @@ export const productSeoPages: ProductSeoPage[] = [
     slug: 'welded-mesh-fence',
     name: 'Welded Mesh Fence',
     category: 'Welded Mesh Fencing',
-    primaryKeyword: 'welded mesh fence supplier UAE',
-    secondaryKeywords: ['welded mesh fencing Dubai', 'steel mesh fencing', 'industrial mesh fencing'],
-    metaTitle: 'Welded Mesh Fence Supplier UAE | Industrial Mesh Fencing',
-    metaDescription:
-      'SRK Fence supplies welded mesh fencing in UAE for commercial, industrial, warehouse, school, park and perimeter security projects.',
-    h1: 'Welded Mesh Fence',
-    shortDescription:
-      'Rigid welded mesh fencing for strong, clean and scalable perimeter security across commercial and industrial projects.',
-    intro:
-      'Welded mesh fence uses steel wires welded at each intersection to create a rigid panel system. It is selected for projects that need stronger panel stability than roll mesh, clean visibility and reliable perimeter control. SRK Fence supplies welded mesh fencing for UAE and GCC projects including warehouses, schools, commercial sites, industrial facilities and infrastructure perimeters, with options for height, panel width, wire diameter, coating, posts and gates.',
+    primaryKeyword: "UAE made welded mesh fence supplier",
+    secondaryKeywords: [
+      "UAE made welded fence",
+      "GI welded mesh",
+      "MS welded mesh",
+      "PVC coated welded mesh",
+      "2D welded fence",
+      "3D welded fence",
+      "anti-climb welded fence"
+    ],
+    metaTitle: "UAE-Made Welded Mesh Fence | GI, MS & PVC Options | SRK Fence",
+    metaDescription: "UAE-made welded mesh fence panels in GI, MS and PVC-coated options, including 2D and 3D systems for commercial, industrial and construction perimeters.",
+    h1: "Welded Mesh Fence Made in UAE",
+    shortDescription: "UAE-made welded mesh fence panels in GI, MS and PVC-coated options, with 2D flat and 3D V-bent configurations.",
+    intro: "SRK Fence supplies welded mesh fence systems made in the UAE for commercial, industrial, warehouse, school, park and construction perimeters. Options include GI welded mesh, MS welded mesh and PVC-coated welded mesh, with flat 2D or V-bent 3D panel geometry. Share the required aperture, wire diameter, panel size, finish, posts and gates so the quotation matches the project specification.",
     image: '/applicartion/galvanized-welded-wire-mesh-fence-uae.webp',
     specs: [
       { label: 'Panel height', value: '1.2m to 3.0m typical range' },
@@ -478,9 +488,10 @@ export const productSeoPages: ProductSeoPage[] = [
     ],
     internalLinks: [
       ...weldedMeshVariantLinks,
-      { label: 'Anti-Climb 358 Fence', href: '/products/anti-climb-358-fence' },
-      { label: 'Steel & Metal Fencing', href: '/products/steel-metal-fencing' },
-      { label: 'Security Fencing in Saudi Arabia', href: '/countries/saudi-arabia' },
+      { label: '2D & 3D Welded Fence', href: '/products/2d-3d-welded-fence' },
+      { label: 'Anti-Climb Welded Fence', href: '/products/anti-climb-358-fence' },
+      { label: 'PPGI & GI Perimeter Fence System', href: '/products/ppgi-gi-perimeter-fence-system' },
+      { label: 'Request a Quote', href: '/contact' },
     ],
     faqs: [
       {
@@ -503,20 +514,24 @@ export const productSeoPages: ProductSeoPage[] = [
       'For a welded mesh fence quote, share panel height, fence length, mesh opening, wire diameter, coating, post type, gates, delivery location and installation requirement.',
   },
   ...weldedMeshVariants,
+  ...additionalProductSeoPages,
   {
     slug: 'anti-climb-358-fence',
     name: 'Anti-Climb 358 Fence',
     category: 'High Security Fencing',
-    primaryKeyword: 'anti climb fence supplier UAE',
-    secondaryKeywords: ['358 security fence UAE', 'anti climb mesh fencing', 'high security fence Dubai'],
-    metaTitle: 'Anti-Climb 358 Fence Supplier UAE | High Security Fencing',
-    metaDescription:
-      'Anti-climb 358 fencing supplier in UAE for data centers, oil and gas, warehouses, critical infrastructure and high-security perimeters.',
-    h1: 'Anti-Climb 358 Fence',
+    primaryKeyword: "anti-climb welded fence supplier UAE",
+    secondaryKeywords: [
+      "anti climb welded fence UAE",
+      "358 security fence UAE",
+      "anti-climb mesh fencing",
+      "high security welded fence Dubai"
+    ],
+    metaTitle: "Anti-Climb Welded Fence UAE | 358 Security Mesh | SRK Fence",
+    metaDescription: "UAE-made anti-climb welded fence options for data centres, industrial sites and high-security perimeters. Confirm mesh, finish, gates and project requirements.",
+    h1: "Anti-Climb Welded Fence (358 Mesh)",
     shortDescription:
       'High-security 358 welded mesh fencing designed to reduce climbing, cutting and unauthorized access for sensitive sites.',
-    intro:
-      'Anti-climb 358 fence is a high-security welded mesh system with narrow openings that make climbing and cutting more difficult. SRK Fence supplies anti-climb fencing for data centers, oil and gas facilities, warehouses, industrial compounds, infrastructure projects and border-security perimeters. The system can be specified with anti-climb mesh panels, secure posts, tamper-resistant fixings, toppings, gates and integration-ready security options.',
+    intro: "SRK Fence supplies UAE-made anti-climb welded fence options for data centres, industrial compounds, infrastructure projects and controlled perimeters. The 358-style system uses a narrow-aperture welded mesh configuration intended to make climbing and cutting more difficult; confirm mesh, wire, coating, posts, fixings, gates and any required project approvals in the quotation.",
     image: '/Applicationsnew/high-security-boundary-fencing-contractors-gcc.png',
     specs: [
       { label: 'Mesh opening', value: '358 style narrow aperture mesh, commonly 76.2 x 12.7mm' },
@@ -532,10 +547,10 @@ export const productSeoPages: ProductSeoPage[] = [
       { label: 'Border Fencing', href: '/applications/country-border-fencing' },
     ],
     internalLinks: [
-      { label: 'Welded Mesh Fence', href: '/products/welded-mesh-fence' },
-      { label: 'Razor Wire', href: '/products/razor-wire' },
-      { label: 'Fencing Supplier in Qatar', href: '/countries/qatar' },
-      { label: 'Fencing Supplier in Saudi Arabia', href: '/countries/saudi-arabia' },
+      { label: 'Welded Mesh Fence Made in UAE', href: '/products/welded-mesh-fence' },
+      { label: '2D & 3D Welded Fence', href: '/products/2d-3d-welded-fence' },
+      { label: 'GI Welded Mesh', href: '/products/gi-welded-mesh' },
+      { label: 'Request a Quote', href: '/contact' },
     ],
     faqs: [
       {
@@ -585,9 +600,10 @@ export const productSeoPages: ProductSeoPage[] = [
       { label: 'Warehouse Fencing', href: '/applications/warehouses-logistic-centers' },
     ],
     internalLinks: [
-      { label: 'PVC Hoarding Fence', href: '/products/eco-pvc-hoarding-fence' },
-      { label: 'Barbed Wire', href: '/products/barbed-wire' },
-      { label: 'Fencing Supplier in Kuwait', href: '/countries/kuwait' },
+      { label: 'ECO PVC Fence for Construction Sites', href: '/products/eco-pvc-hoarding-fence' },
+      { label: 'PPGI & GI Perimeter Fence System', href: '/products/ppgi-gi-perimeter-fence-system' },
+      { label: 'Chain Link Border Fence', href: '/products/chain-link-border-fence' },
+      { label: 'Request a Quote', href: '/contact' },
     ],
     faqs: [
       {
@@ -613,16 +629,18 @@ export const productSeoPages: ProductSeoPage[] = [
     slug: 'eco-pvc-hoarding-fence',
     name: 'ECO PVC Hoarding Fence',
     category: 'ECO / PVC Fencing',
-    primaryKeyword: 'PVC hoarding fence Dubai',
-    secondaryKeywords: ['construction hoarding fence UAE', 'site hoarding fence', 'eco PVC hoarding'],
-    metaTitle: 'PVC Hoarding Fence Dubai | ECO Site Hoarding UAE',
-    metaDescription:
-      'ECO PVC hoarding fence supplier in Dubai and UAE for construction site boundaries, visual screening, safety control and branded project hoarding.',
-    h1: 'ECO PVC Hoarding Fence',
-    shortDescription:
-      'Clean, weather-resistant PVC hoarding for construction sites that need safety, privacy, visual screening and a professional site boundary.',
-    intro:
-      'ECO PVC hoarding fence provides a clean site boundary for construction projects, temporary works and development sites. It is useful where visual screening, safety, branding and weather resistance are priorities. SRK Fence can support PVC hoarding requirements for Dubai and UAE projects with panel sizing, post systems, access gates and site-specific layouts based on drawings or measured running meters.',
+    primaryKeyword: "ECO PVC fence for construction sites UAE",
+    secondaryKeywords: [
+      "ECO PVC construction fence",
+      "PVC site fence UAE",
+      "construction site PVC hoarding",
+      "temporary PVC site boundary"
+    ],
+    metaTitle: "ECO PVC Fence for Construction Sites UAE | SRK Fence",
+    metaDescription: "ECO PVC fence for construction sites in the UAE, with project-specific panels, screening, gates and support layouts. Share site dimensions for a quotation.",
+    h1: "ECO PVC Fence for Construction Sites",
+    shortDescription: "ECO PVC site fencing and hoarding for construction projects that need a defined boundary, privacy screening and coordinated access.",
+    intro: "ECO PVC fence provides a defined construction-site boundary with visual screening and coordinated access options. SRK Fence can review site dimensions, required fence height, panel layout, access gates, finish and installation scope for UAE projects. Share drawings or measured running length so the fence arrangement can be checked against site requirements.",
     image: '/SRK FENCE Banners2.webp',
     specs: [
       { label: 'Panel type', value: 'PVC hoarding panels for temporary or semi-permanent site enclosure' },
@@ -637,7 +655,8 @@ export const productSeoPages: ProductSeoPage[] = [
     ],
     internalLinks: [
       { label: 'Temporary Fence Panels', href: '/products/temporary-fence-panels' },
-      { label: 'PVC Coated Chain Link Fence', href: '/products/pvc-coated-chain-link-fence' },
+      { label: 'Chain Link Border Fence', href: '/products/chain-link-border-fence' },
+      { label: 'PPGI & GI Perimeter Fence System', href: '/products/ppgi-gi-perimeter-fence-system' },
       { label: 'Request a Quote', href: '/contact' },
     ],
     faqs: [

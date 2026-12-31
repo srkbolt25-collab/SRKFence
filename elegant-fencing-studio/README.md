@@ -13,8 +13,8 @@ npm install
 
 Create a `.env.local` file in the root directory:
 ```
-MONGODB_URI=mongodb+srv://srkbolt25_db_user:cVeHGg1xjbs4IGj9@cluster0.z8qkosg.mongodb.net/srkfence_db?retryWrites=true&w=majority&appName=Cluster0
-JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+MONGODB_URI=<set in your deployment environment>
+JWT_SECRET=<set a long random value outside Git>
 NEXT_PUBLIC_API_URL=http://localhost:3000
 ```
 
@@ -24,7 +24,7 @@ npm run init-db
 ```
 
 This will create:
-- Default admin user (admin@srkfence.com / admin123)
+- **Admin access**: Configure a secure administrator account outside the repository; do not commit credentials.
 - Sample products
 - Sample testimonials
 
@@ -62,8 +62,7 @@ The application will be available at `http://localhost:3000`
 ## 🔐 Admin Access
 
 - **URL**: `/admin/login`
-- **Email**: `admin@srkfence.com`
-- **Password**: `admin123`
+- **Admin access**: Configure a secure administrator account outside the repository; do not commit credentials.
 
 ## 🛠️ Available Scripts
 
