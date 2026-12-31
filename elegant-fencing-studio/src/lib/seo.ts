@@ -488,7 +488,6 @@ export const productSeoPages: ProductSeoPage[] = [
     ],
     internalLinks: [
       ...weldedMeshVariantLinks,
-      { label: '2D & 3D Welded Fence', href: '/products/2d-3d-welded-fence' },
       { label: 'Anti-Climb Welded Fence', href: '/products/anti-climb-358-fence' },
       { label: 'PPGI & GI Perimeter Fence System', href: '/products/ppgi-gi-perimeter-fence-system' },
       { label: 'Request a Quote', href: '/contact' },
