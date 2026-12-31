@@ -73,12 +73,6 @@ const navigationLinks = [
   { label: "Contact Us", to: "/contact" },
 ];
 
-const weldedMeshLinks = [
-  { label: "GI Welded Mesh", href: "/products/gi-welded-mesh" },
-  { label: "MS Welded Mesh", href: "/products/ms-welded-mesh" },
-  { label: "PVC Coated Welded Mesh", href: "/products/pvc-coated-welded-mesh" },
-];
-
 function ProductsDropdown({ mobile = false, pathname, onNavigate }: {
   mobile?: boolean;
   pathname: string;
@@ -142,15 +136,6 @@ function ProductsDropdown({ mobile = false, pathname, onNavigate }: {
             <Link href="/products/welded-mesh-fence" onClick={navigate} aria-current={pathname === "/products/welded-mesh-fence" ? "page" : undefined} className={`${itemClass("/products/welded-mesh-fence")} font-semibold`}>
               Welded Mesh Fence
             </Link>
-            <ul className="ml-3 border-l border-[#c5162a]/25 pl-2">
-              {weldedMeshLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} onClick={navigate} aria-current={pathname === link.href ? "page" : undefined} className={itemClass(link.href)}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </li>
         </ul>
       </div>
