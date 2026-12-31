@@ -2,8 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
-import { Menu, ShoppingCart, X, Trash2, FileText, ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Menu, ShoppingCart, X, Trash2, FileText } from "lucide-react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useRFQ } from "@/contexts/RFQContext";
@@ -72,69 +72,6 @@ const navigationLinks = [
   { label: "Certifications", to: "/certifications" },
   { label: "Contact Us", to: "/contact" },
 ];
-
-function ProductsDropdown({ mobile = false, pathname, onNavigate }: {
-  mobile?: boolean;
-  pathname: string;
-  onNavigate?: () => void;
-}) {
-  const detailsRef = useRef<HTMLDetailsElement>(null);
-  const productActive = pathname === "/products" || pathname.startsWith("/products/");
-  const close = () => {
-    if (detailsRef.current) detailsRef.current.open = false;
-  };
-
-  useEffect(() => {
-    close();
-  }, [pathname]);
-
-  useEffect(() => {
-    const handleOutside = (event: PointerEvent) => {
-      const details = detailsRef.current;
-      if (details?.open && event.target instanceof Node && !details.contains(event.target)) {
-        details.open = false;
-      }
-    };
-    document.addEventListener("pointerdown", handleOutside);
-    return () => document.removeEventListener("pointerdown", handleOutside);
-  }, []);
-
-  const navigate = () => {
-    close();
-    onNavigate?.();
-  };
-  const itemClass = (href: string) =>
-    `block rounded-lg px-3 py-2.5 text-sm leading-snug transition-colors hover:bg-[#c5162a]/5 hover:text-[#c5162a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5162a] ${pathname === href ? "bg-[#c5162a]/10 text-[#c5162a] font-semibold" : "text-[#4a4a4a]"}`;
-
-  return (
-    <details
-      ref={detailsRef}
-      className={`group/products ${mobile ? "px-1" : "relative shrink-0"}`}
-      onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && detailsRef.current?.open) {
-          event.stopPropagation();
-          close();
-          detailsRef.current.querySelector("summary")?.focus();
-        }
-      }}
-    >
-      <summary
-        className={`flex cursor-pointer list-none items-center gap-1 font-semibold transition-colors hover:text-[#c5162a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5162a] rounded-md [&::-webkit-details-marker]:hidden ${mobile ? "justify-between px-3 py-3 hover:bg-[#c5162a]/5" : "whitespace-nowrap"} ${productActive ? "text-[#c5162a]" : "text-[#4a4a4a]"}`}
-      >
-        Products
-        <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-open/products:rotate-180" />
-      </summary>
-      <div className={mobile ? "ml-3 mt-1 rounded-lg border border-border bg-white p-2" : "absolute left-0 top-full z-50 mt-3 w-72 rounded-xl border border-border bg-white p-2 shadow-lg"}>
-        <Link href="/products" onClick={navigate} aria-current={pathname === "/products" ? "page" : undefined} className={`${itemClass("/products")} font-semibold`}>
-          All Products
-        </Link>
-              </div>
-    </details>
-  );
-}
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -224,9 +161,7 @@ const Navbar = () => {
           
           {/* Desktop Navigation */}
           <div className="hidden xl:flex items-center gap-3 text-sm 2xl:gap-6 2xl:text-base">
-            {navigationLinks.map((link) => link.to === "/products" ? (
-              <ProductsDropdown key={link.to} pathname={pathname} />
-            ) : (
+            {navigationLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
@@ -376,12 +311,11 @@ const Navbar = () => {
         {/* Mobile Navigation */}
         {isOpen && (
           <div className="xl:hidden max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain space-y-3 bg-white/95 backdrop-blur-xl py-4 shadow-float rounded-b-2xl border-t border-border/40 animate-fade-in">
-            {navigationLinks.map((link) => link.to === "/products" ? (
-              <ProductsDropdown key={link.to} pathname={pathname} mobile onNavigate={() => setIsOpen(false)} />
-            ) : (
+            {navigationLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
+                onClick={() => setIsOpen(false)}
                 className="block py-3 px-4 font-semibold text-[#4a4a4a] transition-all duration-300 rounded-lg hover:text-[#c5162a] hover:bg-[#c5162a]/5"
                 activeClassName="text-[#c5162a] bg-[#c5162a]/10"
               >
