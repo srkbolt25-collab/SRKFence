@@ -31,7 +31,7 @@ export default async function HomeBlogSection() {
         {homeBlogPosts.length === 0 && (
           <p className="text-center text-muted-foreground">Explore all our fencing guides on the blog.</p>
         )}
-        <div className="grid gap-7 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-7 md:grid-cols-3">
           {homeBlogPosts.map((post) => (
             <article key={post.slug} className="group overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-hover">
               <Link href={blogPath(post.slug)} className="block">
@@ -42,18 +42,18 @@ export default async function HomeBlogSection() {
                     alt={post.title}
                     fill
                     className="object-contain object-center bg-white transition-transform duration-500 group-hover:scale-[1.01]"
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 50vw, 33vw"
                   />
                 </div>
               </Link>
-              <div className="p-6">
+              <div className="p-3 sm:p-6">
                 <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{post.category}</div>
                 <Link href={blogPath(post.slug)}>
-                  <h3 className="text-xl font-extrabold leading-tight text-foreground transition-colors group-hover:text-primary">
+                  <h3 className="text-sm font-extrabold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-xl">
                     {post.title}
                   </h3>
                 </Link>
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{post.description}</p>
+                <p className="mt-2 line-clamp-3 text-xs leading-5 text-muted-foreground sm:mt-3 sm:text-sm sm:leading-6">{post.description}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
                   {post.date && <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-4 w-4" />
@@ -64,7 +64,7 @@ export default async function HomeBlogSection() {
                     {post.readTime}
                   </span>
                 </div>
-                <Link href={blogPath(post.slug)} className="mt-5 inline-flex items-center text-sm font-bold text-primary hover:underline">
+                <Link href={blogPath(post.slug)} className="mt-3 inline-flex items-center text-xs font-bold text-primary hover:underline sm:mt-5 sm:text-sm">
                   Read Article <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </div>

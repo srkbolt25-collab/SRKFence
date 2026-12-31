@@ -74,7 +74,7 @@ const ProductShowcase = () => {
             Discover our comprehensive range of high-quality fencing systems
           </p>
         </div>
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-12">
           {products.map((product, index) => {
             const colSpan =
               index === 0
@@ -110,25 +110,25 @@ const ProductShowcase = () => {
                     alt={productTitle}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/40 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="absolute inset-0 flex flex-col justify-between p-6 text-white sm:p-8">
-                  <div className="backdrop-blur-md bg-white/5 rounded-lg px-4 py-3 sm:px-6 sm:py-4 border border-white/10">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/40 opacity-100 transition-opacity duration-500 group-hover:opacity-100 sm:opacity-0" />
+                <div className="absolute inset-0 flex flex-col justify-between p-2 text-white sm:p-8">
+                  <div className="rounded-lg border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md sm:px-6 sm:py-4">
                     {productSubtitle && (
                       <p className="text-xs sm:text-sm text-white/80 uppercase tracking-wide mb-1.5">
                         {productSubtitle}
                       </p>
                     )}
-                    <h3 className="text-2xl font-extrabold uppercase tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:text-3xl">
+                    <h3 className="text-sm font-extrabold uppercase tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:text-3xl">
                       {productTitle}
                     </h3>
                     <span className="mt-3 block h-1 w-12 origin-left bg-gradient-to-r from-[#c5162a] to-[#e63946] rounded-full transition-[width] duration-500 ease-out group-hover:w-32 shadow-glow" />
                   </div>
                   {productDescription && (
-                    <div className="backdrop-blur-md bg-white/5 rounded-lg px-4 py-3 sm:px-6 sm:py-4 mt-4 border border-white/10">
-                      <p className="text-sm font-medium leading-relaxed text-white/90 transition-all duration-500 ease-out sm:text-base translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 line-clamp-2">
+                    <div className="mt-2 rounded-lg border border-white/10 bg-white/5 px-2 py-2 backdrop-blur-md sm:mt-4 sm:px-6 sm:py-4">
+                      <p className="hidden text-sm font-medium leading-relaxed text-white/90 transition-all duration-500 ease-out sm:block sm:translate-y-8 sm:text-base sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:line-clamp-2">
                         {productDescription}
                       </p>
                     </div>
