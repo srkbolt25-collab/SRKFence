@@ -62,7 +62,7 @@ const ProjectHighlights = () => {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-3">
           {projects.map((project) => {
             const Icon = project.icon;
             return (
@@ -70,7 +70,7 @@ const ProjectHighlights = () => {
                 key={project.id}
                 className="group relative overflow-hidden rounded-2xl bg-background border border-border hover:border-primary/50 hover:shadow-float transition-all duration-500 hover:-translate-y-2"
               >
-                <div className="relative h-64 overflow-hidden">
+                <div className="relative h-40 overflow-hidden sm:h-64">
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -79,26 +79,26 @@ const ProjectHighlights = () => {
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2">
+                  <div className="absolute left-2 top-2 sm:left-4 sm:top-4">
+                    <div className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 backdrop-blur-sm border border-white/20 sm:gap-2 sm:px-4 sm:py-2">
                       <Icon className="h-4 w-4 text-white" />
                       <span className="text-xs font-bold uppercase tracking-wide text-white">
                         {project.category}
                       </span>
                     </div>
                   </div>
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <h3 className="text-2xl font-extrabold text-white mb-2 drop-shadow-lg">
+                  <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4">
+                    <h3 className="mb-1 text-base font-extrabold text-white drop-shadow-lg sm:mb-2 sm:text-2xl">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-white/90 flex items-center gap-2">
+                    <p className="flex items-center gap-1 text-xs text-white/90 sm:gap-2 sm:text-sm">
                       <span className="h-1 w-1 rounded-full bg-white/60" />
                       {project.location}
                     </p>
                   </div>
                 </div>
-                <div className="p-6">
-                  <p className="text-muted-foreground leading-relaxed mb-4 line-clamp-3">
+                <div className="p-3 sm:p-6">
+                  <p className="mb-3 line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:mb-4 sm:text-sm">
                     {project.description}
                   </p>
                   <Link
