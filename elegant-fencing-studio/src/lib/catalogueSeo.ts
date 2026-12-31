@@ -12,12 +12,7 @@ export const catalogueProfiles = [
     description: 'Square welded mesh fence panels for residential, commercial and industrial perimeters; request mesh opening, wire diameter, panel dimensions and coating.',
     parent: 'welded-mesh-fence', market: 'welded-mesh-fence',
   },
-  {
-    slug: 'ppgi-steel-fence-panels-for-construction-sites-and-temporary-perimeter-fencing-in-uae',
-    label: 'PPGI Steel Fence Panels',
-    description: 'Pre-painted galvanized steel fence panels for construction-site boundaries and temporary perimeters. Request sheet profile, height, finish and support details.',
-    parent: 'temporary-fence-panels', market: 'temporary-fence-panels',
-  },
+,
   {
     slug: 'panel-and-post-system',
     label: 'Panel & Post System',
@@ -55,6 +50,7 @@ export const catalogueProfiles = [
 
 export const catalogueAliases: Record<string, string> = {
   'panel-post-system': 'panel-and-post-system',
+  'ppgi-steel-fence-panels-for-construction-sites-and-temporary-perimeter-fencing-in-uae': 'ppgi-gi-perimeter-fence-system',
   'srk-eco-pvc-hoarding-fence-system-pvc-coated-hoarding-fence-panels': 'eco-pvc-hoarding-fence',
 };
 
