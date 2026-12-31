@@ -39,13 +39,13 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-3">
           {services.map((service, index) => (
             <Card 
               key={index} 
               className="group overflow-hidden hover:shadow-hover transition-all duration-500 border-border bg-gradient-card hover:-translate-y-2"
             >
-              <div className="h-64 overflow-hidden relative">
+              <div className="relative h-40 overflow-hidden sm:h-64">
                 <Image
                   src={service.image}
                   alt={service.title}
@@ -55,10 +55,10 @@ const Services = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               <CardHeader className="pb-3">
-                <CardTitle className="text-2xl group-hover:text-secondary transition-colors">{service.title}</CardTitle>
+                <CardTitle className="text-base group-hover:text-secondary transition-colors sm:text-2xl">{service.title}</CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription className="text-base leading-relaxed">
+                <CardDescription className="text-xs leading-relaxed sm:text-base">
                   {service.description}
                 </CardDescription>
               </CardContent>
